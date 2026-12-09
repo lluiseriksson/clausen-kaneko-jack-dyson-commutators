@@ -284,7 +284,7 @@ def make_fig3():
     ax1.set_yticks(range(len(dims)))
     ax1.set_yticklabels([f"$d = {d}$" for d in dims])
     ax1.set_xlabel(r"Squared kernel zeros $y_k = x_k^2 > 0$ (log scale)")
-    ax1.set_title(r"(a) Quadruple strict interlacing $z_d^{(O)} \prec z_d^{(U)} \prec z_d^{(\mathrm{Sp})} \prec z_d^{(\infty)}$")
+    ax1.set_title(r"(a) Quadruple strict interlacing $r_d^{(O)} \prec r_d^{(U)} \prec r_d^{(\mathrm{Sp})} \prec r_d^{(\infty)}$")
     ax1.set_ylim(-0.55, len(dims) - 0.45)
     ax1.grid(True, axis="x")
     ax1.legend(loc="lower left", ncol=1, frameon=True, framealpha=0.94, fontsize=8.2)

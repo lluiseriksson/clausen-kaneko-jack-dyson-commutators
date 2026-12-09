@@ -217,3 +217,17 @@ def test_euler_operator_resolves_gegenbauer_double_root_immediately():
         Q = vzf.Q_4F3_poly(6, 2, 3, th)
         assert vzf.is_squarefree(Q)
         assert vzf.sturm_count_open_interval(Q, Fraction(0), Fraction(1, 4)) == 2
+
+
+def test_odd_r_zero_root_is_simple_at_quarter_m17_r3_s12():
+    """
+    Sharp odd-r check: at (m=17, r=3, s=12), alpha=9, gamma=2,
+    P_3^{(9,2)}(1 - 2t) vanishes at t = 1/2 (u = 0), so Res_u(P^{(9,2)}, P^{(2,9)}) = 0,
+    yet y = 1/4 is a SIMPLE root and Q_{17,3,12}^{(inf)}(y) is SQUAREFREE!
+    """
+    P = vzf.jacobi_poly_on_01(3, 9, 2)
+    assert vzf.poly_eval(P, Fraction(1, 2)) == 0
+    Q_inf = vzf.Q_4F3_poly(17, 3, 12, Fraction(0))
+    assert vzf.poly_eval(Q_inf, Fraction(1, 4)) == 0
+    assert vzf.is_squarefree(Q_inf)
+

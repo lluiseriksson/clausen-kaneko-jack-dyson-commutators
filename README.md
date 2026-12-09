@@ -17,7 +17,7 @@ Complete manuscript, constructive zero-choice Lean 4.36.0 formalization, AST-aud
 3. **Stieltjes–Jacobi Crystallization ($\beta \to \infty$) & Gegenbauer Double-Root Locus (Theorem 3):**
    $Q_{m,r,s}^{(\beta)}(y) \to \prod_{k=1}^r (y - t_k^*(1 - t_k^*))$ where $t_k^*$ are the exact zeros of $P_r^{(s-r,\; m-r-s)}(1 - 2t)$, with complete double-root crystallization on the Gegenbauer symmetry locus $m = 2s$ ($r \ge 2$) and unconditional strict real-rootedness + interlacing in $(0, \tfrac{1}{4})$ for all $\beta \in \{2/n : n \in \mathbb{N}\}$.
 4. **All-Dimension Pólya–Schur Real-Rootedness of Dyson Kernels (Theorem 4 — resolves Open Problem 7.1 Part 1 of `ARR-2026-1JCRNQYT0B8J88WZ`):**
-   Four-line all-$d$ proof of strict real-rootedness and strict interlacing $z_d^{(2/(n+1))} \prec \dots \prec z_d^{O(d)} \prec z_d^{U(d)} \prec z_d^{(\infty)}$ for all $d \ge 2$ and all $n \in \mathbb{N}$, plus the fused Borcea–Brändén ${}_2 F_2(-m, a+\theta; a, a; y)$ / ${}_1 F_2(a+\theta; a, a; z)$ reduction for continuous $\beta > 0$ ($\mathrm{Sp}$ certified through $d = 20$).
+   Four-line all-$d$ proof of strict real-rootedness of $z_d^{(2/n)}(x) = x^{d\bmod 2} r_d^{(2/n)}(x^2)$ and strict reduced-kernel interlacing $r_d^{(2/(n+1))} \prec \dots \prec r_d^{O(d)} \prec r_d^{U(d)} \prec r_d^{(\infty)}$ for all $d \ge 2$ and all $n \in \mathbb{N}$, plus the fused Borcea–Brändén ${}_2 F_2(-m, a+\theta; a, a; y)$ / ${}_1 F_2(a+\theta; a, a; z)$ reduction for continuous $\beta > 0$ ($\mathrm{Sp}$ certified through $d = 20$).
 
 ## Repository Structure
 

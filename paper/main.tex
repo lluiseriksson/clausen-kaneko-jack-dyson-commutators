@@ -55,7 +55,7 @@ This identity resolves two open problems posed in \texttt{ARR-2026-1JCRNQYT0B8J8
 \begin{enumerate}
   \item \textbf{All-$\beta$ Jacobi--Selberg commutator factorization (Open Problem~7.2(i)):} For every real $\beta > 0$ and all projection ranks $1 \le r \le s$ with $r+s \le m$, the expected squared-commutator polynomial $Q_{m,r,s}^{(\beta)}(y) := \E_\beta\bigl[\prod_{k=1}^r (y - t_k(1-t_k))\bigr]$ of the $\beta$-Jacobi MANOVA ensemble equals a single terminating ${}_4 F_3(1/(4y))$ polynomial. Consequently, the ratio $c_{2j}^{(\beta)}/c_{2j}^{(2)} = \poch{-m-1}{j}/\poch{-m-2/\beta}{j}$ is independent of $(r,s)$ for all real $\beta > 0$, and $Q_{m,r,s}^{(2/\theta)}(y)$ obeys a universal $\theta \mapsto \theta+1$ Euler--Rolle differential ladder.
   \item \textbf{Stieltjes--Jacobi crystallization ($\beta \to \infty$) and Gegenbauer double-root bifurcation:} As $\beta \to \infty$, $Q_{m,r,s}^{(\beta)}(y)$ crystallizes to the folded Jacobi polynomial $\prod_{k=1}^r(y - t_k^*(1-t_k^*))$ where $t_k^*$ are the zeros of $P_r^{(s-r,\,m-r-s)}(1-2t)$. Complete double-root crystallization $Q_{2s,r,s}^{(\infty)}(y) = (y-\tfrac{1}{4})^{r\bmod 2} R(y)^2$ occurs across the entire Gegenbauer symmetry locus $m = 2s$ ($r \ge 2$) (and is both necessary and sufficient for $r=2$ and across all $4 \le m \le 10$), while every step of the Euler--Rolle ladder immediately splits all double roots into strictly simple, strictly interlaced zeros in $(0,\tfrac{1}{4})$ for all $\beta \in \{2/n : n \in \N\}$.
-  \item \textbf{All-dimension P\'{o}lya--Schur real-rootedness of Dyson kernels (Open Problem~7.1, Part~1):} Via a four-line Chebyshev-seed factorization into two strict Laguerre--P\'{o}lya multipliers $(1+t)^d$ and $\cosh(\sqrt{t})$ followed by Euler--Rolle shifts, the Dyson hypergeometric kernels $z_d^{(2/n)}(x)$ and $z_d^{(\infty)}(x)$ are unconditionally strictly real-rooted and strictly interlaced for \emph{all} dimensions $d \ge 2$ and all $n \in \N$ (covering $O(d)$, $U(d)$, and $\beta = \infty$). For general real $\beta > 0$ (including $\mathrm{Sp}(m)$ at $\beta = 4$), we isolate the exact Borcea--Br\"{a}nd\'{e}n multiplier symbol ${}_1 F_2(a+\theta;a,a;z)$ and certify strict quadruple interlacing $z_d^{(O)} \prec z_d^{(U)} \prec z_d^{(\mathrm{Sp})} \prec z_d^{(\infty)}$ exactly over $\Q$.
+  \item \textbf{All-dimension P\'{o}lya--Schur real-rootedness of Dyson kernels (Open Problem~7.1, Part~1):} Via a four-line Chebyshev-seed factorization into two strict Laguerre--P\'{o}lya multipliers $(1+t)^d$ and $\cosh(\sqrt{t})$ followed by Euler--Rolle shifts, the Dyson hypergeometric kernels $z_d^{(2/n)}(x) = x^{d\bmod 2} r_d^{(2/n)}(x^2)$ and $z_d^{(\infty)}(x)$ are unconditionally strictly real-rooted for \emph{all} dimensions $d \ge 2$ and all $n \in \N$ (covering $O(d)$, $U(d)$, and $\beta = \infty$), with strictly interlaced reduced kernels $r_d^{(2/(n+1))} \prec \dots \prec r_d^{O(d)} \prec r_d^{U(d)} \prec r_d^{(\infty)}$. For general real $\beta > 0$ (including $\mathrm{Sp}(m)$ at $\beta = 4$), we isolate the fused Borcea--Br\"{a}nd\'{e}n multiplier symbol ${}_1 F_2(a+\theta;a,a;z)$ and certify strict quadruple reduced-kernel interlacing $r_d^{(O)} \prec r_d^{(U)} \prec r_d^{(\mathrm{Sp})} \prec r_d^{(\infty)}$ exactly over $\Q$.
 \end{enumerate}
 All core algebraic identities and rational witnesses are backed by $30$ constructive zero-choice Lean~4.36.0 theorems, $16$ AST-audited zero-float exact-$\Q$ certificates, and an adversarial \texttt{pytest} suite.
 \end{abstract}
@@ -82,11 +82,16 @@ Throughout, $\poch{x}{n} := \prod_{k=0}^{n-1}(x+k)$ denotes the rising factorial
     - a b\, G
     + \theta\,\frac{z_i(1-z_i)\frac{\partial G}{\partial z_i} - z_j(1-z_j)\frac{\partial G}{\partial z_j}}{z_i - z_j} = 0,
 \end{equation}
-for $(i,j) \in \{(1,2),(2,1)\}$, whenever $c \notin \Z_{\le 0}$ and $c + \theta \notin \Z_{\le 0}$ (or in the terminating polynomial regime $a \in \Z_{\le 0}$ where all occurring denominators are nonzero).
+for $(i,j) \in \{(1,2),(2,1)\}$, whenever $c, c+\theta \notin \Z_{\le 0}$ (or in the terminating polynomial regime $a \in \Z_{\le 0}$ or $b \in \Z_{\le 0}$ where all occurring denominators are nonzero).
+
+\begin{remark}[Parameter convention relative to~\cite{Kaneko1993,Forrester2010,GrossRichards1989}]
+\label{rem:kaneko-convention}
+Throughout this paper we index ${}_2 F_1^{(\alpha)}(a,b;c;z_1,z_2)$ by the PDE constant parameter $c$ appearing directly in~\eqref{eq:kaneko-pde}. In the Jack/Schur series convention of~\cite{Kaneko1993,Forrester2010,GrossRichards1989}, the series denominator parameter is shifted by $+\theta$: $c_{\mathrm{Kan}} = c + \theta$, so the $1$-variable reduction is ${}_2 F_1^{(\alpha)}(a,b;c;z_1,0) = {}_2 F_1(a,b;c+\theta;z_1)$ with linear coefficient $\frac{ab}{c+\theta}$. In particular, our ${}_2 F_1^{(\alpha)}(a,b;c;z_1,z_2)$ equals ${}_2 F_1^{(\alpha)}(a,b;c+\theta;z_1,z_2)$ in the notation of~\cite{Kaneko1993,Forrester2010}.
+\end{remark}
 
 \begin{theorem}[Four-Parameter Clausen--Kaneko--Jack Quadratic Transformation]
 \label{thm:clausen-kaneko}
-Let $a,b,c \in \C$ and $\alpha = 1/\theta \in \C \setminus \{0\}$ be such that $c, c+\theta \notin \Z_{\le 0}$ (or $a = -r \in \Z_{\le 0}$ with $\poch{c}{r} \poch{c+\theta}{2r} \neq 0$). On the unit hyperbola $(1-z_1)(1-z_2) = 1$, parameterized by $z_1 = 1-w$ and $z_2 = 1-w^{-1}$ ($w \in \C \setminus \{0\}$) with $|1-w|<1$, $|1-w^{-1}|<1$ (and globally as a polynomial identity when $a$ or $b \in \Z_{\le 0}$, or by analytic continuation to $|\frac{(w-1)^2}{4w}| < 1$), we have
+Let $a,b,c \in \C$ and $\alpha = 1/\theta \in \C \setminus \{0\}$ satisfy either $c, c+\theta \notin \Z_{\le 0}$, or $a = -r \in \Z_{\le 0}$ with $\poch{c}{r}\poch{c+\theta}{2r} \neq 0$, or symmetrically $b = -s \in \Z_{\le 0}$ with $\poch{c}{s}\poch{c+\theta}{2s} \neq 0$. On the unit hyperbola $(1-z_1)(1-z_2) = 1$, parameterized by $z_1 = 1-w$ and $z_2 = 1-w^{-1}$ ($w \in \C \setminus \{0\}$) with $|1-w|<1$, $|1-w^{-1}|<1$ (and globally as a polynomial identity in the terminating cases, or by analytic continuation to $|\frac{(w-1)^2}{4w}| < 1$), we have
 \begin{equation}\label{eq:clausen-kaneko}
   {}_2 F_1^{(\alpha)}\!\left(\begin{matrix} a,\; b \\ c \end{matrix};\; 1-w,\; 1-w^{-1}\right)
   = {}_4 F_3\!\left(\begin{matrix} a,\; c+\theta-a,\; b,\; c+\theta-b \\ \tfrac{c+\theta}{2},\; \tfrac{c+\theta+1}{2},\; c \end{matrix};\; -\frac{(w-1)^2}{4w}\right).
@@ -97,7 +102,7 @@ The classical Clausen identity~\cite{Clausen1828} expresses the square of a sing
 
 \begin{corollary}[$\alpha = 1$ Schur--Wronskian Clausen Identity]
 \label{cor:schur-wronskian}
-Let $f(z) := {}_2 F_1(a-1, b-1; c; z)$ with non-pole parameters $a,b,c$ ($a,b \neq 1$, $c \notin \Z_{\le 0}$ or terminating). Along the hyperbola $z_1 = 1-w$, $z_2 = 1-w^{-1}$ (in particular, on the unit circle $w = e^{i\phi}$, where $-\frac{(w-1)^2}{4w} = \sin^2\frac{\phi}{2}$),
+Let $f(z) := {}_2 F_1(a-1, b-1; c; z)$ with $a, b \neq 1$ and either $c \notin \Z_{\le 0}$, or $a = -r \in \Z_{\le 0}$ with $\poch{c}{r+1}\poch{c+1}{2r} \neq 0$, or symmetrically $b = -s \in \Z_{\le 0}$ with $\poch{c}{s+1}\poch{c+1}{2s} \neq 0$. Along the hyperbola $z_1 = 1-w$, $z_2 = 1-w^{-1}$ (in particular, on the unit circle $w = e^{i\phi}$, where $-\frac{(w-1)^2}{4w} = \sin^2\frac{\phi}{2}$),
 \begin{equation}\label{eq:wronskian-clausen}
   \frac{c}{(a-1)(b-1)}\,\frac{z_1 f'(z_1) f(z_2) - z_2 f'(z_2) f(z_1)}{z_1 - z_2}
   = {}_4 F_3\!\left(\begin{matrix} a,\; c+1-a,\; b,\; c+1-b \\ \tfrac{c+1}{2},\; \tfrac{c+2}{2},\; c \end{matrix};\; -\frac{(w-1)^2}{4w}\right).
@@ -134,7 +139,7 @@ Writing $Q_{m,r,s}^{(\beta)}(y) = \sum_{j=0}^r c_{2j}^{(\beta)}(m,r,s)\,y^{r-j}$
     \qquad
     \gamma_{m,j}^{(\beta)} := (-1)^j \frac{\binom{m}{2j}\binom{2j}{j}}{\binom{m}{j}^2}\,\frac{\poch{m + \tfrac{2}{\beta} - j + 1}{j}}{j!}.
   \]
-  \item \emph{Universal $\theta \mapsto \theta+1$ Euler--Rolle differential ladder:} For every $\theta \ge 0$ (including $\theta = 0$ corresponding to $\beta = \infty$),
+  \item \emph{Universal $\theta \mapsto \theta+1$ Euler--Rolle differential ladder:} Adopting the convention $Q_{m,r,s}^{(2/0)} := Q_{m,r,s}^{(\infty)}$ at $\theta = 0$, for every real $\theta \ge 0$,
   \begin{equation}\label{eq:euler-rolle-ladder}
     Q_{m,r,s}^{(2/(\theta+1))}(y)
     = \frac{1}{m + 1 + \theta}\left((m + 1 + \theta - r) + y\frac{d}{dy}\right) Q_{m,r,s}^{(2/\theta)}(y).
@@ -160,7 +165,7 @@ For all integers $1 \le r \le s$ with $r + s \le m$:
   \[
     Q_{m,r,s}^{(2/(n+1))} \prec Q_{m,r,s}^{(2/n)} \prec \dots \prec Q_{m,r,s}^{O(m)} \prec Q_{m,r,s}^{U(m)} \preceq Q_{m,r,s}^{(\infty)},
   \]
-  where $\preceq$ is strict whenever $m \neq 2s$ or $r = 1$.
+  where $\preceq$ is strict whenever $Q_{m,r,s}^{(\infty)}$ is squarefree (in particular for $r \in \{1,2\}$ and all $4 \le m \le 10$ with $m \neq 2s$).
 \end{enumerate}
 \end{theorem}
 
@@ -174,13 +179,14 @@ where $r_d^{(\beta)}(y)$ has degree $m := \lfloor d/2 \rfloor$ (at $\theta = 0$,
 
 \begin{theorem}[All-Dimension P\'{o}lya--Schur Real-Rootedness of Dyson Kernels]
 \label{thm:dyson-kernels}
-Let $d \ge 2$ and $m = \lfloor d/2 \rfloor$.
+Let $d \ge 2$ and $m = \lfloor d/2 \rfloor$, and write $r_d^{(2/0)} := r_d^{(\infty)}$ at $\theta = 0$.
 \begin{enumerate}
-  \item \emph{Unconditional all-$d$ real-rootedness for $\beta \in \{2/n : n \in \N\} \cup \{\infty\}$:} For every dimension $d \ge 2$ and every integer $n \in \N_0$, the reduced kernel $r_d^{(2/n)}(y)$ has $m$ strictly simple positive roots in $(0,\infty)$, so $z_d^{(2/n)}(x)$ is strictly real-rooted (with $2m$ nonzero simple roots $\pm \sqrt{y_k}$ and a simple root at $0$ when $d$ is odd). In particular, $z_d^{O(d)}$, $z_d^{U(d)}$, and $z_d^{(\infty)}$ are strictly real-rooted for \emph{all} $d \ge 2$, and obey the infinite strict interlacing ladder
+  \item \emph{Unconditional all-$d$ real-rootedness for $\beta \in \{2/n : n \in \N\} \cup \{\infty\}$:} For every dimension $d \ge 2$ and every integer $n \in \N_0$, the reduced kernel $r_d^{(2/n)}(y)$ has $m$ strictly simple positive roots in $(0,\infty)$, so $z_d^{(2/n)}(x)$ is strictly real-rooted (with $2m$ nonzero simple roots $\pm \sqrt{y_k}$ and a simple root at $0$ when $d$ is odd). In particular, $z_d^{O(d)}$, $z_d^{U(d)}$, and $z_d^{(\infty)}$ are strictly real-rooted for \emph{all} $d \ge 2$, and the reduced kernels obey the infinite strict interlacing ladder on $(0,\infty)$:
   \begin{equation}\label{eq:dyson-interlacing}
-    z_d^{(2/(n+1))} \prec z_d^{(2/n)} \prec \dots \prec z_d^{O(d)} \prec z_d^{U(d)} \prec z_d^{(\infty)}.
+    r_d^{(2/(n+1))} \prec r_d^{(2/n)} \prec \dots \prec r_d^{O(d)} \prec r_d^{U(d)} \prec r_d^{(\infty)}
   \end{equation}
-  \item \emph{Continuous-$\beta$ Borcea--Br\"{a}nd\'{e}n reduction:} For general $\theta = 2/\beta > 0$ (including $\mathrm{Sp}$ at $\theta = \tfrac{1}{2}$), $r_d^{(2/\theta)}(y)$ is obtained from the strictly real-rooted seed $r_d^{(\infty)}(y)$ by the linear diagonal multiplier whose Borcea--Br\"{a}nd\'{e}n symbol is ${}_2 F_2(-m, a+\theta; a, a; y)$ with $a := d - m + 1 \ge 2$, generated by the infinite-order multiplier symbol ${}_1 F_2(a+\theta; a, a; z)$. We prove ${}_1 F_2(a+n; a, a; z) \in \LP^+$ for all $n \in \N_0$, prove strict discriminant positivity of ${}_2 F_2(-2, a+\theta; a, a; y)$ for \emph{all} real $a > 0, \theta \ge 0$, establish oscillatory cosine dominance $3\theta + a + \tfrac{1}{2} > 0$ for all $a>0, \theta \ge 0$, and certify strict quadruple interlacing $z_d^{(O)} \prec z_d^{(U)} \prec z_d^{(\mathrm{Sp})} \prec z_d^{(\infty)}$ exactly over $\Q$ for all $d \le 20$ (interlacing $d \in \{4,6,8,10,12\}$, real-rootedness $d = 2,\dots,20$).
+  (equivalently, the positive roots $x_k = \sqrt{y_k} > 0$ of $z_d^{(\beta)}$ strictly interlace on $(0,\infty)$).
+  \item \emph{Continuous-$\beta$ Borcea--Br\"{a}nd\'{e}n reduction:} For general $\theta = 2/\beta > 0$ (including $\mathrm{Sp}$ at $\theta = \tfrac{1}{2}$), $r_d^{(2/\theta)}(y)$ arises from the strictly real-rooted Chebyshev--Factor-B seed $(-y)^m T_B(f_0)(-1/y)$ (Section~\ref{sec:dyson-kernels}) via the fused Factor-A$\times$Factor-C diagonal multiplier whose Borcea--Br\"{a}nd\'{e}n symbol is ${}_2 F_2(-m, a+\theta; a, a; y)$ ($a := d - m + 1 \ge 2$), generated by ${}_1 F_2(a+\theta; a, a; z)$. We prove ${}_1 F_2(a+n; a, a; z) \in \LP^+$ for all $n \in \N_0$, prove strict discriminant positivity of ${}_2 F_2(-2, a+\theta; a, a; y)$ for \emph{all} real $a > 0, \theta \ge 0$, establish oscillatory cosine dominance $3\theta + a + \tfrac{1}{2} > 0$ for all $a>0, \theta \ge 0$, and certify strict real-rootedness ($d = 2,\dots,20$) and strict quadruple reduced-kernel interlacing $r_d^{(O)} \prec r_d^{(U)} \prec r_d^{(\mathrm{Sp})} \prec r_d^{(\infty)}$ ($d \in \{4,6,8,10,12\}$) exactly over $\Q$.
 \end{enumerate}
 \end{theorem}
 
@@ -348,9 +354,9 @@ By Kaneko's fundamental theorem~\cite[Theorem~1]{Kaneko1993} (see also Forrester
 \begin{equation}\label{eq:kaneko-selberg-eval}
   a_K = -r, \qquad
   b_K = -\bigl(r - 1 + \theta\alpha_S\bigr) = -s, \qquad
-  c_K = -\bigl(r - 1 + \theta(\alpha_S + \gamma_S) + \theta - 1\bigr) = -m - \theta,
+  c_K = -\bigl(2(r - 1) + \theta(\alpha_S + \gamma_S) + \theta\bigr) = -m - \theta,
 \end{equation}
-so that $G_{m,r,s}^{(\beta)}(z_1, z_2) = {}_2 F_1^{(\beta/2)}(-r, -s; -m-\theta; z_1, z_2)$ in the PDE convention~\eqref{eq:kaneko-pde} where $S = c_K + \theta = -m$ (note that in the $1$-variable reduction $z_2 = 0$, the coefficient of $z_1$ is $\frac{a_K b_K}{c_K + \theta} = -\frac{rs}{m} = \E_\beta[-\sum_{k=1}^r t_k]$, matching~\eqref{eq:line1} at $t = 0$; verified directly as an exact bivariate polynomial identity in~\texttt{C04} across $m\in\{5,6,7\}$ and $\beta \in \{2,4,6\}$).
+since $\theta\alpha_S = s - r + 1$ and $\theta(\alpha_S + \gamma_S) = m - 2r + 2$ (so the Kaneko--Forrester series parameter of Remark~\ref{rem:kaneko-convention} is $c_{\mathrm{Kan}} = c_K + \theta = -(2(r-1) + \theta(\alpha_S+\gamma_S)) = -m$). Thus $G_{m,r,s}^{(\beta)}(z_1, z_2) = {}_2 F_1^{(\beta/2)}(-r, -s; -m-\theta; z_1, z_2)$ in the PDE convention~\eqref{eq:kaneko-pde} (verified directly as an exact bivariate polynomial identity in~\texttt{C04} across $m\in\{5,6,7\}$ and $\beta \in \{2,4,6\}$).
 
 Now observe the elementary factorization on the unit hyperbola $(1-z_1)(1-z_2) = 1$: for $z_1 = 1-w$, $z_2 = 1-w^{-1}$,
 \begin{equation}\label{eq:hyperbola-commutator}
@@ -381,7 +387,7 @@ For Part~(2), recall that for a rank-$r$ orthogonal projection $P_r$, $p_{P_r}(x
   e_k(\Sym(p_{P_r}))
   = \sum_{a+b=k} (-1)^b \frac{(m-a)!(m-b)!}{m!(m-k)!}\binom{r}{a}\binom{r}{b}.
 \]
-For odd $k$, pairing $(a,b) \leftrightarrow (b,a)$ gives $e_k(\Sym(p_{P_r})) = 0$. For even $k = 2j$, we invoke the unitary representation of finite free additive convolution~\cite{MarcusSpielmanSrivastava2022}: $\Sym(p_{P_r})(x) = \E_{U\in U(m)}[\det(x I_m - (P_r - U P_r U^*))]$. By Halmos's two-subspace theorem~\cite{Halmos1969}, the nonzero eigenvalues of $P_r - U P_r U^*$ are $\pm \sqrt{1 - t_k}$ ($k=1,\dots,r$), where $(t_1,\dots,t_r)$ follow the $\beta = 2$ Jacobi MANOVA law~\eqref{eq:beta-jacobi-density} with $s = r$. Expanding $\prod_{k=1}^r (x^2 - (1-t_k))$ and applying Aomoto--Selberg's elementary symmetric moment formula~\cite{ForresterWarnaar2008} gives
+For odd $k$, pairing $(a,b) \leftrightarrow (b,a)$ gives $e_k(\Sym(p_{P_r})) = 0$. For even $k = 2j$ and any $1 \le r \le m-1$, we invoke the unitary representation of finite free additive convolution~\cite{MarcusSpielmanSrivastava2022}: $\Sym(p_{P_r})(x) = \E_{U\in U(m)}[\det(x I_m - (P_r - U P_r U^*))]$. When $2r > m$, replacing $P_r$ by $P_r^\perp = I_m - P_r$ (since $P_r - U P_r U^* = -(P_r^\perp - U P_r^\perp U^*)$ and $\binom{r}{j}\binom{m-r}{j}$ is invariant under $r \leftrightarrow m-r$) reduces to $2r \le m$. By Halmos's two-subspace theorem~\cite{Halmos1969}, the nonzero eigenvalues of $P_r - U P_r U^*$ are $\pm \sqrt{1 - t_k}$ ($k=1,\dots,r$), where $(t_1,\dots,t_r)$ follow the $\beta = 2$ Jacobi MANOVA law~\eqref{eq:beta-jacobi-density} with $s = r$. Expanding $\prod_{k=1}^r (x^2 - (1-t_k))$ and applying Aomoto--Selberg's elementary symmetric moment formula~\cite{ForresterWarnaar2008} gives
 \[
   e_{2j}(\Sym(p_{P_r}))
   = (-1)^j \E_2\bigl[e_j(1 - t_1,\dots,1 - t_r)\bigr]
@@ -442,7 +448,7 @@ Set $u_k^* := 1 - 2 t_k^* \in (-1,1)$, $\alpha := s - r \ge 0$, and $\gamma := m
 \]
 By Stieltjes's classical theorem~\cite{Stieltjes1885} (see Szeg\H{o}~\cite[Theorem~6.7.1]{Szego1975}), this system holds if and only if $u_1^*,\dots,u_r^*$ are the $r$ simple zeros of the Jacobi polynomial $P_r^{(\alpha,\gamma)}(u)$, i.e., $t_1^*,\dots,t_r^*$ are the $r$ simple zeros of $P_r^{(s-r,\; m-r-s)}(1-2t)$ in $(0,1)$.
 
-By Laplace's method on $\Delta_r$ (since $W$ has a unique non-degenerate global maximum at $t^*$, and $p_{m,r,s}^{(\beta)}$ concentrates weakly on the Dirac mass $\delta_{t^*}$ as $\beta \to \infty$), every bounded continuous function $F(t_1,\dots,t_r)$ on $[0,1]^r$ satisfies $\lim_{\beta\to\infty}\E_\beta[F] = F(t^*)$. Taking $F(t) = \prod_{k=1}^r (y - t_k(1-t_k))$ gives $\lim_{\beta\to\infty} Q_{m,r,s}^{(\beta)}(y) = \prod_{k=1}^r (y - t_k^*(1-t_k^*))$. On the other hand, sending $\theta = 2/\beta \to 0^+$ directly in the finite sum~\eqref{eq:Q-4F3} (all denominators remain nonzero by Lean~4 Theorem~5) gives the ${}_4 F_3$ expression in~\eqref{eq:stieltjes-crystal}.
+Writing $p_{m,r,s}^{(\beta)}(t) \propto \bigl[g(t)e^{W(t)}\bigr]\exp\!\bigl(\frac{\beta-2}{2}W(t)\bigr)$ for $\beta > 2$, note that $g(t)e^{W(t)} = \prod_{k=1}^r t_k^{s-r}(1-t_k)^{m-r-s}\prod_{i<j}(t_j-t_i)^2 \in L^1(\Delta_r)$ is bounded and strictly positive on a neighborhood of $t^*$. By Laplace's method on $\Delta_r$ (since $W$ has a unique non-degenerate global maximum at $t^*$), $p_{m,r,s}^{(\beta)}$ concentrates weakly on the Dirac mass $\delta_{t^*}$ as $\beta \to \infty$, so every bounded continuous function $F$ on $[0,1]^r$ satisfies $\lim_{\beta\to\infty}\E_\beta[F] = F(t^*)$. Taking $F(t) = \prod_{k=1}^r (y - t_k(1-t_k))$ gives $\lim_{\beta\to\infty} Q_{m,r,s}^{(\beta)}(y) = \prod_{k=1}^r (y - t_k^*(1-t_k^*))$. On the other hand, sending $\theta = 2/\beta \to 0^+$ directly in the finite sum~\eqref{eq:Q-4F3} (all denominators remain nonzero by Lean~4 Theorem~5) gives the ${}_4 F_3$ expression in~\eqref{eq:stieltjes-crystal}.
 
 \medskip
 \noindent\textbf{Part (2): Gegenbauer double-root bifurcation ($m = 2s$).}
@@ -450,7 +456,7 @@ Because the Jacobi zeros $t_1^* < \dots < t_r^*$ in $(0,1)$ are strictly simple 
 
 On the Gegenbauer symmetry locus $m = 2s$ ($r \ge 2$), the Jacobi exponents coincide: $\alpha = s - r = m - r - s = \gamma$. Hence $P_r^{(\alpha,\alpha)}(-u) = (-1)^r P_r^{(\alpha,\alpha)}(u)$ has $\lfloor r/2 \rfloor \ge 1$ opposite zero pairs $\pm u_k^*$ ($u_k^* \in (0,1)$), plus $u = 0$ when $r$ is odd. Folding yields $Q_{2s,r,s}^{(\infty)}(y) = (y-\tfrac{1}{4})^{r\bmod 2} R(y)^2$ with $R$ squarefree of degree $\lfloor r/2 \rfloor$ and roots in $(0,\tfrac{1}{4})$ (e.g., $Q_{4,2,2}^{(\infty)}(y) = (y-\tfrac{1}{6})^2$, $Q_{6,2,3}^{(\infty)}(y) = (y-\tfrac{1}{5})^2$, $Q_{6,3,3}^{(\infty)}(y) = (y-\tfrac{1}{4})(y-\tfrac{1}{10})^2$, $Q_{8,4,4}^{(\infty)}(y) = (y^2 - \tfrac{2}{7}y + \tfrac{1}{70})^2$; Lean~4 Theorems~14--18 and~\texttt{C09}).
 
-Conversely, for $r = 2$ and arbitrary $m, s$, the two zeros of $P_2^{(\alpha,\gamma)}(u)$ satisfy $u_1^* + u_2^* = \frac{2(\gamma-\alpha)}{\alpha+\gamma+4}$, which vanishes if and only if $\alpha = \gamma \iff m = 2s$; thus for $r = 2$, $Q_{m,2,s}^{(\infty)}$ fails to be squarefree if and only if $m = 2s$ (note in particular that $(5,2,3)$ has $r+s = m$ yet $m \neq 2s$ and is squarefree, while $(6,2,3)$ has $r+s < m$ yet $m = 2s$ and has the double root $y = \tfrac{1}{5}$). For general $r \ge 3$ with $\alpha \neq \gamma$, a double root occurs iff $\Res_u(P_r^{(\alpha,\gamma)}, P_r^{(\gamma,\alpha)}) = 0$; exact-$\Q$ GCD certification (\texttt{tests/test\_adversarial.py}) verifies that no accidental collisions occur across all $4 \le m \le 10$, $2 \le r \le s$, $r + s \le m$.
+Conversely, for $r = 2$ and arbitrary $m, s$, the two zeros of $P_2^{(\alpha,\gamma)}(u)$ satisfy $u_1^* + u_2^* = \frac{2(\gamma-\alpha)}{\alpha+\gamma+4}$, which vanishes if and only if $\alpha = \gamma \iff m = 2s$; thus for $r = 2$, $Q_{m,2,s}^{(\infty)}$ fails to be squarefree if and only if $m = 2s$ (note in particular that $(5,2,3)$ has $r+s = m$ yet $m \neq 2s$ and is squarefree, while $(6,2,3)$ has $r+s < m$ yet $m = 2s$ and has the double root $y = \tfrac{1}{5}$). For general $r \ge 3$ with $\alpha \neq \gamma$, a double root occurs iff $\operatorname{disc}_y(Q_{m,r,s}^{(\infty)}) = 0$, equivalently iff $P_r^{(\alpha,\gamma)}(u)$ and $P_r^{(\gamma,\alpha)}(u)$ share a \emph{nonzero} root $u_0 \neq 0$, i.e., $\Res_u\bigl(P_r^{(\alpha,\gamma)}(u)/u^\delta, P_r^{(\gamma,\alpha)}(u)/u^\delta\bigr) = 0$ where $\delta := \mathbf{1}_{\{P_r^{(\alpha,\gamma)}(0)=0\}}$ (note that $u=0$ maps to the simple root $y=\tfrac{1}{4}$, as occurs e.g.\ at $(m,r,s)=(17,3,12)$ where $P_3^{(9,2)}(0)=0$ yet $Q_{17,3,12}^{(\infty)}$ is squarefree). Exact-$\Q$ GCD certification (\texttt{tests/test\_adversarial.py}) verifies that no non-Gegenbauer double roots occur across all $4 \le m \le 10$, $2 \le r \le s$, $r + s \le m$.
 
 \medskip
 \noindent\textbf{Part (3): Unconditional real-rootedness and strict interlacing for $\beta = 2/n$.}
@@ -511,12 +517,12 @@ Using $\poch{-d/2}{j}\poch{-(d-1)/2}{j} = 4^{-j}\frac{d!}{(d-2j)!}$, $\poch{-d}{
 
 \begin{enumerate}
   \item \emph{Chebyshev seed:} The base polynomial $f_0(t) := \sum_{j=0}^m \binom{d}{2j} t^j = \frac{(1+\sqrt{t})^d + (1-\sqrt{t})^d}{2}$ has $m$ strictly simple, strictly negative roots $t_k = -\tan^2\!\bigl(\frac{(2k-1)\pi}{2d}\bigr) < 0$ ($k = 1,\dots,m$).
-  \item \emph{Factor A ($\alpha_j = \frac{d!}{(d-j)!}$):} Its exponential generating function is $\sum_{j=0}^d \frac{\alpha_j}{j!} z^j = (1+z)^d \in \LP^+$. For $1 \le j < d$, $\frac{\alpha_j^2}{\alpha_{j-1}\alpha_{j+1}} = \frac{d-j+1}{d-j} > 1$ (Lean~4, Theorem~19), so Factor~A strictly preserves simple negative roots.
-  \item \emph{Factor B ($\beta_j = \frac{j!}{(2j)!}$):} Its exponential generating function is
+  \item \emph{Factor A ($\alpha_j = \frac{d!}{(d-j)!}$ for $0 \le j \le d$, $0$ for $j > d$):} Its exponential generating function is $\sum_{j=0}^d \frac{\alpha_j}{j!} z^j = (1+z)^d \in \LP^+$, and $\alpha_j > 0$ for $0 \le j \le m \le d$ with strict Tur\'{a}n ratio $\frac{\alpha_j^2}{\alpha_{j-1}\alpha_{j+1}} = \frac{d-j+1}{d-j} > 1$ for $1 \le j < d$ (Lean~4, Theorem~19). By the P\'{o}lya--Schur theorem~\cite{PolyaSchur1914}, $T_A(f_0)$ has degree $m$ and all $m$ zeros strictly negative.
+  \item \emph{Factor B ($\beta_j = \frac{j!}{(2j)!}$ for all $j \ge 0$):} Its exponential generating function is
   \[
     \sum_{j=0}^\infty \frac{\beta_j}{j!} z^j = \sum_{j=0}^\infty \frac{z^j}{(2j)!} = \cosh(\sqrt{z}) = \prod_{k=0}^\infty \left(1 + \frac{z}{(k+\tfrac{1}{2})^2\pi^2}\right) \in \LP^+.
   \]
-  Its strict Tur\'{a}n ratio is $\frac{\beta_j^2}{\beta_{j-1}\beta_{j+1}} = \frac{2j+1}{2j-1} > 1$ for all $j \ge 1$ (Lean~4, Theorems~20--21). Applying Factor~A and Factor~B to $f_0(t)$ proves that $f_d^{(\infty)}(t)$ — hence $r_d^{(\infty)}(y)$ and $z_d^{(\infty)}(x)$ — has strictly simple real roots for \emph{all} $d \ge 2$.
+  Because $(\beta_j)_{j\ge 0}$ is an \emph{infinite} strictly positive multiplier sequence satisfying the strict Tur\'{a}n inequality $\frac{\beta_j^2}{\beta_{j-1}\beta_{j+1}} = \frac{2j+1}{2j-1} > 1$ for all $j \ge 1$ (Lean~4, Theorems~20--21), Craven--Csordas~\cite{CravenCsordas1977} implies that $T_B$ maps any polynomial with only negative real zeros to one with \emph{strictly simple} negative real zeros. Applying $T_B$ to $T_A(f_0)$ proves that $f_d^{(\infty)}(t) = T_B(T_A(f_0))(t)$ — hence $r_d^{(\infty)}(y)$ and $z_d^{(\infty)}(x)$ — has strictly simple real roots for \emph{all} $d \ge 2$ (and likewise $T_B(f_0)$ itself has $m$ strictly simple negative roots).
   \item \emph{Factor C ($\theta = n \in \N$) via $n$-fold Euler--Rolle ladder:} Just as in~\eqref{eq:euler-rolle-ladder}, shifting $\theta \mapsto \theta + 1$ acts on $r_d^{(2/\theta)}(y)$ by
   \begin{equation}\label{eq:kernel-rolle}
     r_d^{(2/(\theta+1))}(y)
@@ -566,14 +572,14 @@ belongs to $\LP^+$. We verify the four structural properties of Part~(2):
     = 3\theta + a + \tfrac{1}{2} > 0
   \]
   for all $a > 0$ and $\theta \ge 0$ (Lean~4, Theorem~24), ensuring that the oscillatory cosine dominates strictly at infinity and produces infinitely many real negative zeros for all real $\theta \ge 0$.
-  \item \emph{Exact-$\Q$ Sturm certification:} Certificate~\texttt{C13} verifies by exact Sturm chains over $\Q$ that $S_{m,a,\theta}^{\mathrm{AC}}(y)$ has $m$ strictly simple positive roots across all $2 \le m \le 8$, $a \in \{2,3,4,5\}$, and $\theta \in \{\tfrac{1}{2}, 1, \tfrac{3}{2}, 2, 3\}$ ($140$ symbols). Certificates~\texttt{C11}--\texttt{C12} (and Lean~4 Theorems~25--27 for $d = 4, 6$) certify strict positive real-rootedness of all four Dyson kernels $z_d^{(O)}, z_d^{(U)}, z_d^{(\mathrm{Sp})}, z_d^{(\infty)}$ for all $d = 2,\dots,20$ and strict quadruple interlacing $z_d^{(O)} \prec z_d^{(U)} \prec z_d^{(\mathrm{Sp})} \prec z_d^{(\infty)}$ for $d \in \{4,6,8,10,12\}$.
+  \item \emph{Exact-$\Q$ Sturm certification:} Certificate~\texttt{C13} verifies by exact Sturm chains over $\Q$ that $S_{m,a,\theta}^{\mathrm{AC}}(y)$ has $m$ strictly simple positive roots across all $2 \le m \le 8$, $a \in \{2,3,4,5\}$, and $\theta \in \{\tfrac{1}{2}, 1, \tfrac{3}{2}, 2, 3\}$ ($140$ symbols). Certificates~\texttt{C11}--\texttt{C12} (and Lean~4 Theorems~25--27 for $d = 4, 6$) certify strict positive real-rootedness of all four reduced Dyson kernels $r_d^{(O)}, r_d^{(U)}, r_d^{(\mathrm{Sp})}, r_d^{(\infty)}$ (hence strict real-rootedness of $z_d^{(O)}, z_d^{(U)}, z_d^{(\mathrm{Sp})}, z_d^{(\infty)}$) for all $d = 2,\dots,20$ and strict quadruple interlacing $r_d^{(O)} \prec r_d^{(U)} \prec r_d^{(\mathrm{Sp})} \prec r_d^{(\infty)}$ on $(0,\infty)$ for $d \in \{4,6,8,10,12\}$.
 \end{enumerate}
 \end{proof}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig3_dyson_kernels_quadruple_interlacing_and_1F2.pdf}
-  \caption{(a) Exact quadruple strict interlacing $0 < y_k^{(O)} < y_k^{(U)} < y_k^{(\mathrm{Sp})} < y_k^{(\infty)}$ of the reduced Dyson kernels $r_d^{(\beta)}(y)$ across $d \in \{4,6,8,10,12\}$ (log scale). (b) Real positive zeros of the fused Borcea--Br\"{a}nd\'{e}n symbol ${}_2 F_2(-4, 3+\theta; 3, 3; y)$ as a function of $\theta = 2/\beta$: all $m=4$ zeros remain strictly real and positive throughout the physical half-line $\theta \ge 0$, whereas complex conjugate pairs emerge immediately in the unphysical regime $\theta < 0$.}
+  \caption{(a) Exact quadruple strict interlacing $r_d^{(O)} \prec r_d^{(U)} \prec r_d^{(\mathrm{Sp})} \prec r_d^{(\infty)}$ ($0 < y_k^{(O)} < y_k^{(U)} < y_k^{(\mathrm{Sp})} < y_k^{(\infty)}$) of the reduced Dyson kernels $r_d^{(\beta)}(y)$ across $d \in \{4,6,8,10,12\}$ (log scale). (b) Real positive zeros of the fused Borcea--Br\"{a}nd\'{e}n symbol ${}_2 F_2(-4, 3+\theta; 3, 3; y)$ as a function of $\theta = 2/\beta$: all $m=4$ zeros remain strictly real and positive throughout the physical half-line $\theta \ge 0$, whereas complex conjugate pairs emerge immediately in the unphysical regime $\theta < 0$.}
   \label{fig:fig3}
 \end{figure}
 
