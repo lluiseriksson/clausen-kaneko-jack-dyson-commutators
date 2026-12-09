@@ -330,12 +330,12 @@ where $H_\lambda = (\lambda_1+1)!\,\lambda_2!/(\lambda_1 - \lambda_2 + 1)$ is th
   u_n := \frac{\poch{a-1}{n}\poch{b-1}{n}}{\poch{c}{n}\,n!}.
 \]
 Because $(k-j)(z_1^k z_2^j - z_2^k z_1^j)$ is invariant under $(k,j) \mapsto (j,k)$ and vanishes on the diagonal $k = j$, summing over $k > j \ge 0$ equals half the unrestricted sum over $k, j \ge 0$:
-\[
+\begin{align*}
   \sum_{k>j\ge 0} u_k u_j (k-j)(z_1^k z_2^j - z_2^k z_1^j)
-  = \frac{1}{2}\sum_{k,j\ge 0} u_k u_j (k-j)(z_1^k z_2^j - z_2^k z_1^j)
-  = \sum_{k,j\ge 0} u_k u_j (k-j)\,z_1^k z_2^j
-  = z_1 f'(z_1) f(z_2) - z_2 f'(z_2) f(z_1),
-\]
+  &= \frac{1}{2}\sum_{k,j\ge 0} u_k u_j (k-j)(z_1^k z_2^j - z_2^k z_1^j) \\
+  &= \sum_{k,j\ge 0} u_k u_j (k-j)\,z_1^k z_2^j
+   = z_1 f'(z_1) f(z_2) - z_2 f'(z_2) f(z_1),
+\end{align*}
 where $f(z) = \sum_{n\ge 0} u_n z^n = {}_2 F_1(a-1,b-1;c;z)$. Specializing to $z_1 = 1-w$, $z_2 = 1-w^{-1}$ and applying Theorem~\ref{thm:clausen-kaneko} at $\theta = 1$ yields~\eqref{eq:wronskian-clausen}.
 \end{proof}
 
