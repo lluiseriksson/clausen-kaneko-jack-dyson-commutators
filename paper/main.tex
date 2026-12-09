@@ -1,0 +1,651 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!65!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\LP}{\mathcal{LP}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\poch}[2]{(#1)_{#2}}
+
+\title{\bfseries The Four-Parameter Clausen--Kaneko--Jack Quadratic Transformation, Universal All-$\beta$ Jacobi--Selberg Commutator Factorization, Stieltjes--Jacobi Crystallization, and All-Dimension P\'{o}lya--Schur Real-Rootedness of Dyson Kernels}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher\\
+\small \texttt{https://github.com/lluiseriksson/clausen-kaneko-jack-dyson-commutators}}
+
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish a four-parameter quadratic transformation for the two-variable Kaneko--Jack hypergeometric function ${}_2 F_1^{(\alpha)}(a,b;c;z_1,z_2)$ along the unit hyperbola $(1-z_1)(1-z_2)=1$:
+\[
+  {}_2 F_1^{(\alpha)}\!\left(\begin{matrix} a,\; b \\ c \end{matrix};\; 1-w,\; 1-w^{-1}\right)
+  = {}_4 F_3\!\left(\begin{matrix} a,\; c+\tfrac{1}{\alpha}-a,\; b,\; c+\tfrac{1}{\alpha}-b \\ \tfrac{c+1/\alpha}{2},\; \tfrac{c+1/\alpha+1}{2},\; c \end{matrix};\; -\frac{(w-1)^2}{4w}\right),
+\]
+proved in five elementary algebraic lines directly from Kaneko's coupled partial differential equations, with no zonal-polynomial expansions, Weingarten calculus, or Macdonald-operator machinery. At $\alpha = 1$, this yields an exact $2\times 2$ Schur--Wronskian Clausen determinant identity on the unit circle $w = e^{i\phi}$.
+
+This identity resolves two open problems posed in \texttt{ARR-2026-1JCRNQYT0B8J88WZ}:
+\begin{enumerate}
+  \item \textbf{All-$\beta$ Jacobi--Selberg commutator factorization (Open Problem~7.2(i)):} For every real $\beta > 0$ and all projection ranks $1 \le r \le s$ with $r+s \le m$, the expected squared-commutator polynomial $Q_{m,r,s}^{(\beta)}(y) := \E_\beta\bigl[\prod_{k=1}^r (y - t_k(1-t_k))\bigr]$ of the $\beta$-Jacobi MANOVA ensemble equals a single terminating ${}_4 F_3(1/(4y))$ polynomial. Consequently, the ratio $c_{2j}^{(\beta)}/c_{2j}^{(2)} = \poch{-m-1}{j}/\poch{-m-2/\beta}{j}$ is independent of $(r,s)$ for all real $\beta > 0$, and $Q_{m,r,s}^{(2/\theta)}(y)$ obeys a universal $\theta \mapsto \theta+1$ Euler--Rolle differential ladder.
+  \item \textbf{Stieltjes--Jacobi crystallization ($\beta \to \infty$) and Gegenbauer double-root bifurcation:} As $\beta \to \infty$, $Q_{m,r,s}^{(\beta)}(y)$ crystallizes to the folded Jacobi polynomial $\prod_{k=1}^r(y - t_k^*(1-t_k^*))$ where $t_k^*$ are the zeros of $P_r^{(s-r,\,m-r-s)}(1-2t)$. Complete double-root crystallization $Q_{2s,r,s}^{(\infty)}(y) = (y-\tfrac{1}{4})^{r\bmod 2} R(y)^2$ occurs across the entire Gegenbauer symmetry locus $m = 2s$ ($r \ge 2$) (and is both necessary and sufficient for $r=2$ and across all $4 \le m \le 10$), while every step of the Euler--Rolle ladder immediately splits all double roots into strictly simple, strictly interlaced zeros in $(0,\tfrac{1}{4})$ for all $\beta \in \{2/n : n \in \N\}$.
+  \item \textbf{All-dimension P\'{o}lya--Schur real-rootedness of Dyson kernels (Open Problem~7.1, Part~1):} Via a four-line Chebyshev-seed factorization into two strict Laguerre--P\'{o}lya multipliers $(1+t)^d$ and $\cosh(\sqrt{t})$ followed by Euler--Rolle shifts, the Dyson hypergeometric kernels $z_d^{(2/n)}(x)$ and $z_d^{(\infty)}(x)$ are unconditionally strictly real-rooted and strictly interlaced for \emph{all} dimensions $d \ge 2$ and all $n \in \N$ (covering $O(d)$, $U(d)$, and $\beta = \infty$). For general real $\beta > 0$ (including $\mathrm{Sp}(m)$ at $\beta = 4$), we isolate the exact Borcea--Br\"{a}nd\'{e}n multiplier symbol ${}_1 F_2(a+\theta;a,a;z)$ and certify strict quadruple interlacing $z_d^{(O)} \prec z_d^{(U)} \prec z_d^{(\mathrm{Sp})} \prec z_d^{(\infty)}$ exactly over $\Q$.
+\end{enumerate}
+All core algebraic identities and rational witnesses are backed by $30$ constructive zero-choice Lean~4.36.0 theorems, $16$ AST-audited zero-float exact-$\Q$ certificates, and an adversarial \texttt{pytest} suite.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+A remarkable structural link between random matrix commutators, classical orthogonal polynomials, and multivariate special functions emerged in~\cite{Eriksson2026CommutatorEuler}, where it was proved that for fixed self-adjoint matrices $A, B$ and Haar-random conjugation across the Dyson threefold way $O(d)$, $U(d)$, and $\mathrm{Sp}(m)$ ($\beta \in \{1,2,4\}$), the expected characteristic polynomial of the commutator $i[A, U B U^*]$ satisfies a universal Euler differential relation between $\beta = 1$ and $\beta = 2$, while its coefficients at $\beta = 4$ follow the rational Pochhammer multiplier $\poch{-d-1}{j}/\poch{-d-1/2}{j}$ whenever $A, B$ are orthogonal projections. Two central problems were left open in~\cite{Eriksson2026CommutatorEuler}:
+\begin{itemize}
+  \item \emph{Open Problem~7.2(i):} Extend the exact ${}_4 F_3$ projection-commutator factorization and the rank-independent $\beta$-multiplier law from $\beta \in \{1,2,4\}$ to \emph{all real $\beta > 0$} in the $\beta$-Jacobi MANOVA ensemble, without relying on classical group Haar measures.
+  \item \emph{Open Problem~7.1 (Part~1):} Prove unconditional strict real-rootedness and strict interlacing of the Dyson hypergeometric kernels $z_d^{(\beta)}(x)$ for \emph{all dimensions $d \ge 2$} (previously certified by Sturm chains only up to $d = 14$).
+\end{itemize}
+
+In this paper we resolve both problems by uncovering a four-parameter quadratic transformation for Kaneko's two-variable Jack hypergeometric function ${}_2 F_1^{(\alpha)}(a,b;c;z_1,z_2)$~\cite{Kaneko1993,Forrester2010}, and by combining it with Stieltjes's electrostatic characterization of Jacobi zeros~\cite{Stieltjes1885,Szego1975} and the P\'{o}lya--Schur--Borcea--Br\"{a}nd\'{e}n theory of real-rootedness preservers~\cite{PolyaSchur1914,CravenCsordas1977,BorceaBranden2009}.
+
+\subsection{Statement of Main Theorems}
+
+Throughout, $\poch{x}{n} := \prod_{k=0}^{n-1}(x+k)$ denotes the rising factorial (Pochhammer symbol) with $\poch{x}{0}=1$. For $\alpha \in \C \setminus \{0\}$ we write $\theta := 1/\alpha$; in the $\beta$-ensemble setting $\alpha = \beta/2$ so $\theta = 2/\beta$. Recall that the two-variable Jack hypergeometric function ${}_2 F_1^{(\alpha)}(a,b;c;z_1,z_2)$ is the unique symmetric analytic solution around $(0,0)$ normalized by $G(0,0)=1$ to Kaneko's coupled partial differential system~\cite{Kaneko1993,Forrester2010}:
+\begin{equation}\label{eq:kaneko-pde}
+  L_i(G) := z_i(1-z_i)\frac{\partial^2 G}{\partial z_i^2}
+    + \bigl(c - (a+b+1-\theta)z_i\bigr)\frac{\partial G}{\partial z_i}
+    - a b\, G
+    + \theta\,\frac{z_i(1-z_i)\frac{\partial G}{\partial z_i} - z_j(1-z_j)\frac{\partial G}{\partial z_j}}{z_i - z_j} = 0,
+\end{equation}
+for $(i,j) \in \{(1,2),(2,1)\}$, whenever $c \notin \Z_{\le 0}$ and $c + \theta \notin \Z_{\le 0}$ (or in the terminating polynomial regime $a \in \Z_{\le 0}$ where all occurring denominators are nonzero).
+
+\begin{theorem}[Four-Parameter Clausen--Kaneko--Jack Quadratic Transformation]
+\label{thm:clausen-kaneko}
+Let $a,b,c \in \C$ and $\alpha = 1/\theta \in \C \setminus \{0\}$ be such that $c, c+\theta \notin \Z_{\le 0}$ (or $a = -r \in \Z_{\le 0}$ with $\poch{c}{r} \poch{c+\theta}{2r} \neq 0$). On the unit hyperbola $(1-z_1)(1-z_2) = 1$, parameterized by $z_1 = 1-w$ and $z_2 = 1-w^{-1}$ ($w \in \C \setminus \{0\}$) with $|1-w|<1$, $|1-w^{-1}|<1$ (and globally as a polynomial identity when $a$ or $b \in \Z_{\le 0}$, or by analytic continuation to $|\frac{(w-1)^2}{4w}| < 1$), we have
+\begin{equation}\label{eq:clausen-kaneko}
+  {}_2 F_1^{(\alpha)}\!\left(\begin{matrix} a,\; b \\ c \end{matrix};\; 1-w,\; 1-w^{-1}\right)
+  = {}_4 F_3\!\left(\begin{matrix} a,\; c+\theta-a,\; b,\; c+\theta-b \\ \tfrac{c+\theta}{2},\; \tfrac{c+\theta+1}{2},\; c \end{matrix};\; -\frac{(w-1)^2}{4w}\right).
+\end{equation}
+\end{theorem}
+
+The classical Clausen identity~\cite{Clausen1828} expresses the square of a single-variable ${}_2 F_1$ as a ${}_3 F_2$ when $c = a+b+\tfrac{1}{2}$. Theorem~\ref{thm:clausen-kaneko} is a \emph{four-parameter} Jack-symmetric counterpart with no parameter constraint between $(a,b,c,\alpha)$: restricting a two-variable Kaneko function to the hyperbola $z_1 + z_2 = z_1 z_2$ collapses the entire bivariate series into a univariate balanced-denominator ${}_4 F_3$ whose proof takes five algebraic lines from~\eqref{eq:kaneko-pde}. Setting $\alpha = 1$ ($\theta = 1$) and invoking the Gross--Richards determinantal representation of Schur hypergeometric series~\cite{GrossRichards1989} produces an immediate classical corollary.
+
+\begin{corollary}[$\alpha = 1$ Schur--Wronskian Clausen Identity]
+\label{cor:schur-wronskian}
+Let $f(z) := {}_2 F_1(a-1, b-1; c; z)$ with non-pole parameters $a,b,c$ ($a,b \neq 1$, $c \notin \Z_{\le 0}$ or terminating). Along the hyperbola $z_1 = 1-w$, $z_2 = 1-w^{-1}$ (in particular, on the unit circle $w = e^{i\phi}$, where $-\frac{(w-1)^2}{4w} = \sin^2\frac{\phi}{2}$),
+\begin{equation}\label{eq:wronskian-clausen}
+  \frac{c}{(a-1)(b-1)}\,\frac{z_1 f'(z_1) f(z_2) - z_2 f'(z_2) f(z_1)}{z_1 - z_2}
+  = {}_4 F_3\!\left(\begin{matrix} a,\; c+1-a,\; b,\; c+1-b \\ \tfrac{c+1}{2},\; \tfrac{c+2}{2},\; c \end{matrix};\; -\frac{(w-1)^2}{4w}\right).
+\end{equation}
+\end{corollary}
+
+Our second main theorem applies Theorem~\ref{thm:clausen-kaneko} to the $\beta$-Jacobi MANOVA ensemble~\cite{Selberg1944,ForresterWarnaar2008,Forrester2010}, whose joint density on $[0,1]^r$ for integers $1 \le r \le s$ with $r + s \le m$ and real $\beta > 0$ is
+\begin{equation}\label{eq:beta-jacobi-density}
+  p_{m,r,s}^{(\beta)}(t_1,\dots,t_r)
+  := \frac{1}{S_r(\alpha_S,\gamma_S;\tfrac{\beta}{2})}
+     \prod_{k=1}^r t_k^{\alpha_S - 1}(1-t_k)^{\gamma_S - 1}
+     \prod_{1 \le i < j \le r} |t_i - t_j|^\beta,
+\end{equation}
+where $\alpha_S := \tfrac{\beta}{2}(s-r+1)$, $\gamma_S := \tfrac{\beta}{2}(m-r-s+1)$, and $S_r$ is the Selberg normalization constant. At $\beta \in \{1,2,4\}$, by Halmos's two-subspace theorem~\cite{Halmos1969}, the eigenvalues $t_1,\dots,t_r \in [0,1]$ are the squared cosines of the principal angles between Haar-random rank-$r$ and rank-$s$ orthogonal projections $(P_r, U P_s U^*)$ in $\R^m, \C^m, \HH^m$, and the non-trivial eigenvalues of $i[P_r, U P_s U^*]$ are precisely $\pm \sqrt{t_k(1-t_k)}$ ($k=1,\dots,r$).
+
+\begin{theorem}[Universal All-$\beta$ Jacobi--Selberg Commutator Factorization]
+\label{thm:all-beta-commutator}
+For every real $\beta > 0$ (with $\theta := 2/\beta > 0$) and all integers $1 \le r \le s$ satisfying $r + s \le m$, the expected squared-commutator polynomial $Q_{m,r,s}^{(\beta)}(y) := \E_\beta\bigl[\prod_{k=1}^r (y - t_k(1-t_k))\bigr]$ under~\eqref{eq:beta-jacobi-density} is given identically by
+\begin{equation}\label{eq:Q-4F3}
+  Q_{m,r,s}^{(\beta)}(y)
+  = y^r\,{}_4 F_3\!\left(\begin{matrix} -r,\; -(m-r),\; -s,\; -(m-s) \\ -\tfrac{m}{2},\; -\tfrac{m-1}{2},\; -m-\tfrac{2}{\beta} \end{matrix};\; \frac{1}{4y}\right).
+\end{equation}
+Writing $Q_{m,r,s}^{(\beta)}(y) = \sum_{j=0}^r c_{2j}^{(\beta)}(m,r,s)\,y^{r-j}$, three universal laws hold for \emph{all} real $\beta > 0$:
+\begin{enumerate}
+  \item \emph{Rank-independent all-$\beta$ multiplier law:} For every $0 \le j \le r$,
+  \begin{equation}\label{eq:universal-multiplier}
+    \frac{c_{2j}^{(\beta)}(m,r,s)}{c_{2j}^{(2)}(m,r,s)} = \frac{\poch{-m-1}{j}}{\poch{-m - 2/\beta}{j}},
+  \end{equation}
+  independent of $(r, s)$.
+  \item \emph{Exact projection-invariant factorization:} Let $\Sym(p_{P_r}) := p_{P_r} \boxplus_m p_{-P_r}$ denote the finite free symmetrization~\cite{MarcusSpielmanSrivastava2022}. Its even elementary symmetric coefficients are $e_{2j}(\Sym(p_{P_r})) = (-1)^j \binom{r}{j}\binom{m-r}{j}/\binom{m}{j}$, and
+  \[
+    c_{2j}^{(\beta)}(m,r,s)
+    = \frac{e_{2j}(\Sym(p_{P_r}))\, e_{2j}(\Sym(p_{P_s}))}{\gamma_{m,j}^{(\beta)}},
+    \qquad
+    \gamma_{m,j}^{(\beta)} := (-1)^j \frac{\binom{m}{2j}\binom{2j}{j}}{\binom{m}{j}^2}\,\frac{\poch{m + \tfrac{2}{\beta} - j + 1}{j}}{j!}.
+  \]
+  \item \emph{Universal $\theta \mapsto \theta+1$ Euler--Rolle differential ladder:} For every $\theta \ge 0$ (including $\theta = 0$ corresponding to $\beta = \infty$),
+  \begin{equation}\label{eq:euler-rolle-ladder}
+    Q_{m,r,s}^{(2/(\theta+1))}(y)
+    = \frac{1}{m + 1 + \theta}\left((m + 1 + \theta - r) + y\frac{d}{dy}\right) Q_{m,r,s}^{(2/\theta)}(y).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:all-beta-commutator} sends $\beta$ continuously to $\infty$ ($\theta \to 0^+$), where the log-gas~\eqref{eq:beta-jacobi-density} freezes onto the unique Stieltjes equilibrium configuration~\cite{Stieltjes1885}.
+
+\begin{theorem}[Stieltjes--Jacobi Crystallization, Gegenbauer Double-Root Locus, and Real-Rootedness]
+\label{thm:stieltjes}
+For all integers $1 \le r \le s$ with $r + s \le m$:
+\begin{enumerate}
+  \item \emph{Crystallization ($\beta \to \infty$):} As $\beta \to \infty$, $Q_{m,r,s}^{(\beta)}(y)$ converges coefficientwise to
+  \begin{equation}\label{eq:stieltjes-crystal}
+    Q_{m,r,s}^{(\infty)}(y)
+    := y^r\,{}_4 F_3\!\left(\begin{matrix} -r,\; -(m-r),\; -s,\; -(m-s) \\ -\tfrac{m}{2},\; -\tfrac{m-1}{2},\; -m \end{matrix};\; \frac{1}{4y}\right)
+    = \prod_{k=1}^r \bigl(y - t_k^*(1 - t_k^*)\bigr),
+  \end{equation}
+  where $0 < t_1^* < \dots < t_r^* < 1$ are the $r$ distinct zeros of the Jacobi polynomial $P_r^{(s-r,\; m-r-s)}(1-2t)$.
+  \item \emph{Gegenbauer double-root bifurcation:} All roots of $Q_{m,r,s}^{(\infty)}(y)$ lie in $(0,\tfrac{1}{4}]$ with multiplicity at most $2$. Whenever $r \ge 2$ and $m = 2s$ (equivalently, the Jacobi exponents coincide, $s-r = m-r-s$, so $P_r^{(s-r,s-r)}$ is an ultraspherical/Gegenbauer polynomial), complete double-root crystallization holds: $Q_{2s,r,s}^{(\infty)}(y) = (y-\tfrac{1}{4})^{r\bmod 2}\,R(y)^2$ for a squarefree degree-$\lfloor r/2 \rfloor$ polynomial $R$ with roots in $(0,\tfrac{1}{4})$. Conversely, for $r = 2$ (all $m,s$) and exhaustively across all $4 \le m \le 10$ ($2 \le r \le s$, $r+s \le m$), $Q_{m,r,s}^{(\infty)}(y)$ is non-squarefree if and only if $m = 2s$.
+  \item \emph{Unconditional real-rootedness and interlacing for $\beta \in \{2/n : n \in \N\}$:} For every $n \in \N$ (including $U(m)$ at $n=1$ and $O(m)$ at $n=2$), $Q_{m,r,s}^{(2/n)}(y)$ has $r$ \emph{strictly simple} roots in $(0,\tfrac{1}{4})$ (even on the Gegenbauer double-root locus $m = 2s$), satisfying the strict interlacing chain
+  \[
+    Q_{m,r,s}^{(2/(n+1))} \prec Q_{m,r,s}^{(2/n)} \prec \dots \prec Q_{m,r,s}^{O(m)} \prec Q_{m,r,s}^{U(m)} \preceq Q_{m,r,s}^{(\infty)},
+  \]
+  where $\preceq$ is strict whenever $m \neq 2s$ or $r = 1$.
+\end{enumerate}
+\end{theorem}
+
+Finally, we consider the continuous Dyson hypergeometric kernel family associated with the commutator convolution of~\cite{Eriksson2026CommutatorEuler}, defined for $d \ge 2$ and $\theta = 2/\beta \ge 0$ by
+\begin{equation}\label{eq:dyson-kernel}
+  z_d^{(\beta)}(x)
+  := x^d\,{}_4 F_3\!\left(\begin{matrix} -\tfrac{d}{2},\; -\tfrac{d-1}{2},\; -d,\; -d \\ \tfrac{1}{2},\; \tfrac{1}{2},\; -d - \theta \end{matrix};\; \frac{1}{4x^2}\right)
+  = x^{d \bmod 2}\,r_d^{(\beta)}(x^2),
+\end{equation}
+where $r_d^{(\beta)}(y)$ has degree $m := \lfloor d/2 \rfloor$ (at $\theta = 0$, the upper $-d$ cancels the lower $-d$ and ${}_4 F_3$ drops to ${}_3 F_2$).
+
+\begin{theorem}[All-Dimension P\'{o}lya--Schur Real-Rootedness of Dyson Kernels]
+\label{thm:dyson-kernels}
+Let $d \ge 2$ and $m = \lfloor d/2 \rfloor$.
+\begin{enumerate}
+  \item \emph{Unconditional all-$d$ real-rootedness for $\beta \in \{2/n : n \in \N\} \cup \{\infty\}$:} For every dimension $d \ge 2$ and every integer $n \in \N_0$, the reduced kernel $r_d^{(2/n)}(y)$ has $m$ strictly simple positive roots in $(0,\infty)$, so $z_d^{(2/n)}(x)$ is strictly real-rooted (with $2m$ nonzero simple roots $\pm \sqrt{y_k}$ and a simple root at $0$ when $d$ is odd). In particular, $z_d^{O(d)}$, $z_d^{U(d)}$, and $z_d^{(\infty)}$ are strictly real-rooted for \emph{all} $d \ge 2$, and obey the infinite strict interlacing ladder
+  \begin{equation}\label{eq:dyson-interlacing}
+    z_d^{(2/(n+1))} \prec z_d^{(2/n)} \prec \dots \prec z_d^{O(d)} \prec z_d^{U(d)} \prec z_d^{(\infty)}.
+  \end{equation}
+  \item \emph{Continuous-$\beta$ Borcea--Br\"{a}nd\'{e}n reduction:} For general $\theta = 2/\beta > 0$ (including $\mathrm{Sp}$ at $\theta = \tfrac{1}{2}$), $r_d^{(2/\theta)}(y)$ is obtained from the strictly real-rooted seed $r_d^{(\infty)}(y)$ by the linear diagonal multiplier whose Borcea--Br\"{a}nd\'{e}n symbol is ${}_2 F_2(-m, a+\theta; a, a; y)$ with $a := d - m + 1 \ge 2$, generated by the infinite-order multiplier symbol ${}_1 F_2(a+\theta; a, a; z)$. We prove ${}_1 F_2(a+n; a, a; z) \in \LP^+$ for all $n \in \N_0$, prove strict discriminant positivity of ${}_2 F_2(-2, a+\theta; a, a; y)$ for \emph{all} real $a > 0, \theta \ge 0$, establish oscillatory cosine dominance $3\theta + a + \tfrac{1}{2} > 0$ for all $a>0, \theta \ge 0$, and certify strict quadruple interlacing $z_d^{(O)} \prec z_d^{(U)} \prec z_d^{(\mathrm{Sp})} \prec z_d^{(\infty)}$ exactly over $\Q$ for all $d \le 20$ (interlacing $d \in \{4,6,8,10,12\}$, real-rootedness $d = 2,\dots,20$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Verification Architecture and Honest Scope Separation}
+
+To guarantee full auditability and avoid conflating machine-checked statements with analytic arguments, Table~\ref{tab:verification-layers} delineates our three independent verification layers.
+
+\begin{table}[htbp]
+\centering
+\caption{Strict separation of proof and verification layers across the four main theorems.}
+\label{tab:verification-layers}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Result / Component & Analytical Proof (Paper) & Lean 4.36.0 (\texttt{ClausenKanekoDyson.lean}) & Exact-$\Q$ AST-Pure (\texttt{C01}--\texttt{C16}) \\
+\midrule
+Thm.~\ref{thm:clausen-kaneko} (5-line Clausen--Kaneko--Jack) & Complete PDE + analytic cont. & Thms.~1--6 (core algebra, $E_{\mathrm{comb}}$, non-pole) & \texttt{C01}, \texttt{C04} (Kaneko PDE + hyperbola) \\
+Cor.~\ref{cor:schur-wronskian} ($\alpha=1$ Schur--Wronskian) & Complete Schur hook derivation & Thm.~30 (parameter map) & \texttt{C14} (28 exact evaluations) \\
+Thm.~\ref{thm:all-beta-commutator} (All-$\beta$ ${}_4F_3$, ladder, $\Sym$) & Complete for all $\beta > 0, m, r, s$ & Thms.~7--13 (ladder, witnesses, $\Sym$) & \texttt{C02}, \texttt{C03}, \texttt{C05}--\texttt{C07} (Pfaffian/det/Beta) \\
+Thm.~\ref{thm:stieltjes} (Stieltjes crystal, $m=2s$ locus) & Complete (Stieltjes + Rolle + Andr\'{e}ief) & Thms.~14--18 (exact Legendre crystals) & \texttt{C08}--\texttt{C10} (resultant, double roots, Sturm) \\
+Thm.~\ref{thm:dyson-kernels}(1) (All-$d$ $z_d^{(2/n)}$, $z_d^{(\infty)}$) & Complete P\'{o}lya--Schur + Rolle, $\forall d\ge 2$ & Thms.~19--22 (strict Tur\'{a}n, Rolle pos.) & \texttt{C11}, \texttt{C15} (Sturm $d\le 20$, Tur\'{a}n) \\
+Thm.~\ref{thm:dyson-kernels}(2) (Continuous $\beta$, $\mathrm{Sp}$, ${}_1F_2$) & $\theta \in \N_0$, $m=2$, asymptotics; open $\forall \theta>0$ & Thms.~23--29 (deg-2 disc, $d=4,6$ interlace) & \texttt{C11}--\texttt{C13} (Sturm $d\le 20$, ${}_2F_2$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% =============================================================================
+\section{Five-Line Proof of the Clausen--Kaneko--Jack Transformation}
+\label{sec:clausen-kaneko}
+% =============================================================================
+
+We now give the complete, self-contained five-line proof of Theorem~\ref{thm:clausen-kaneko}, followed by the $\alpha = 1$ Schur--Wronskian specialization (Corollary~\ref{cor:schur-wronskian}).
+
+\begin{proof}[Proof of Theorem~\ref{thm:clausen-kaneko}]
+Let $G(z_1, z_2) := {}_2 F_1^{(\alpha)}(a,b;c;z_1,z_2)$ with $\theta = 1/\alpha$. Because $G$ is symmetric and analytic in a polydisc around $(0,0)$, it is a power series in the elementary symmetric coordinates
+\begin{equation}\label{eq:st-coords}
+  s := z_1 + z_2 - z_1 z_2 = 1 - (1-z_1)(1-z_2), \qquad t := z_1 z_2.
+\end{equation}
+Notice that the Jacobian $\frac{\partial(s,t)}{\partial(z_1,z_2)}$ equals $z_1 - z_2$ (up to sign), while on the unit hyperbola $(1-z_1)(1-z_2) = 1$ we have $s = 0$ identically and $t = z_1 + z_2 = z_1 z_2 = -\frac{(w-1)^2}{w}$ under $z_1 = 1-w$, $z_2 = 1-w^{-1}$. Expand $G$ in powers of $s$ around $s = 0$:
+\begin{equation}\label{eq:G-s-expansion}
+  G(s,t) = \sum_{k=0}^\infty \frac{s^k}{k!}\,g_k(t), \qquad g_0(0) = 1,
+\end{equation}
+where $g_0(t) = G(0,t) = {}_2 F_1^{(\alpha)}(a,b;c;1-w, 1-w^{-1})$ is the function we seek to evaluate.
+
+Form the symmetric sum and antisymmetric quotient of Kaneko's two PDEs~\eqref{eq:kaneko-pde}:
+\[
+  E_+ := L_1(G) + L_2(G) = 0, \qquad E_- := \frac{L_1(G) - L_2(G)}{z_1 - z_2} = 0.
+\]
+Using the chain rule $\partial_{z_i} = (1-z_j)\partial_s + z_j\partial_t$ ($\{i,j\}=\{1,2\}$), note first that the coupling term $\theta\,\frac{z_1(1-z_1)G_1 - z_2(1-z_2)G_2}{z_1-z_2}$ is symmetric in $(z_1, z_2)$, so it cancels identically in $E_-$ and doubles to $2\theta\bigl[(1-s)G_s - t\,G_t\bigr]$ in $E_+$. Similarly, the mixed second-derivative coefficient $2z_1(1-z_1)z_2(1-z_2) = 2t(1-s)$ is symmetric, so $G_{st}$ cancels identically in $E_-$ and doubles to $4t(1-s)$ in $E_+$. Collecting all terms in $(s,t)$ and setting $S := c + \theta$ yields the exact decoupled pair
+\begin{align}
+  E_- &= (1-s)G_{ss} - t\,G_{tt} + (S - a - b - 1)G_s - c\,G_t = 0, \label{eq:Eminus-final}\\
+  E_{\mathrm{comb}} := E_+ + t\,E_-
+  &= s(1-s)G_{ss} + 4t(1-s)G_{st} + t(s - 2t)G_{tt} \nonumber\\
+  &\quad + \bigl[2S - (S + a + b + 1)s\bigr]G_s
+         + \bigl[c s - 2(a+b+1)t\bigr]G_t - 2ab\,G = 0. \label{eq:Ecomb-final}
+\end{align}
+Substituting $G(s,t) = \sum_{k\ge 0}\frac{s^k}{k!}g_k(t)$ into~\eqref{eq:Eminus-final}--\eqref{eq:Ecomb-final} now completes the proof in five algebraic lines:
+
+\medskip
+\noindent\textbf{Line 1 (Exact cancellation in $E_{\mathrm{comb}}|_{s=0} = 0$).}
+At $s = 0$ in~\eqref{eq:Ecomb-final}, the coefficients of $g_2(t)$, $t\,g_1(t)$, and $c t\,g_0'(t)$ vanish identically (Lean~4, Theorem~2), leaving
+\[
+  4t\,g_1'(t) + 2S\,g_1(t) - 2\bigl(t^2 g_0''(t) + (a+b+1)t g_0'(t) + ab\,g_0(t)\bigr) = 0.
+\]
+Dividing by $2$ with $\vartheta_t := t\frac{d}{dt}$ yields the first Euler ladder:
+\begin{equation}\label{eq:line1}
+  (2\vartheta_t + S)\,g_1(t) = (\vartheta_t + a)(\vartheta_t + b)\,g_0(t).
+\end{equation}
+
+\medskip
+\noindent\textbf{Line 2 (Elimination of $t g_0'' + c g_0'$ via $E_-|_{s=0} = 0$).}
+Evaluating~\eqref{eq:Eminus-final} at $s = 0$ gives
+\begin{equation}\label{eq:line2-rearr}
+  t\,g_0''(t) + c\,g_0'(t) = g_2(t) + (S - a - b - 1)\,g_1(t).
+\end{equation}
+
+\medskip
+\noindent\textbf{Line 3 (Exact cancellation of $g_3$ in $\partial_s E_{\mathrm{comb}}|_{s=0} = 0$).}
+Differentiating~\eqref{eq:Ecomb-final} with respect to $s$ at $s = 0$, the coefficient of $g_3(t)$ is $\partial_s[s(1-s)]|_{s=0}\cdot 0 = 0$ (since $s(1-s)G_{ss}$ contributes only $+g_2(t)$), yielding
+\[
+  g_2 + 4t g_2' - 4t g_1' + (t g_0'' + c g_0') - 2t^2 g_1'' + 2S g_2 - (S + a + b + 1)g_1 - 2(a+b+1)t g_1' - 2ab g_1 = 0.
+\]
+
+\medskip
+\noindent\textbf{Line 4 (Second Euler ladder).}
+Substituting~\eqref{eq:line2-rearr} for $t g_0'' + c g_0'$ in Line~3 cancels $S$ from the $g_1$-coefficient and collapses the entire equation (Lean~4, Theorem~3) to $2(2\vartheta_t + S + 1)g_2 = 2(\vartheta_t + a + 1)(\vartheta_t + b + 1)g_1$, hence
+\begin{equation}\label{eq:line4}
+  (2\vartheta_t + S + 1)\,g_2(t) = (\vartheta_t + a + 1)(\vartheta_t + b + 1)\,g_1(t).
+\end{equation}
+
+\medskip
+\noindent\textbf{Line 5 (Coefficient recurrence and algebraic factorization).}
+Write $g_k(t) = \sum_{n=0}^\infty g_{k,n} t^n$ with $g_{0,0} = 1$. Extracting $[t^n]$ from~\eqref{eq:line1}, \eqref{eq:line2-rearr}, and~\eqref{eq:line4} gives
+\begin{align}
+  g_{1,n} &= \frac{(a+n)(b+n)}{2n + S}\,g_{0,n}, \label{eq:g1n}\\
+  g_{2,n} &= (n+1)(n+c)\,g_{0,n+1} - (S - a - b - 1)\,g_{1,n}, \label{eq:g2n-minus}\\
+  g_{2,n} &= \frac{(a+n+1)(b+n+1)}{2n + S + 1}\,g_{1,n}. \label{eq:g2n-comb}
+\end{align}
+Equating~\eqref{eq:g2n-minus} and~\eqref{eq:g2n-comb} yields
+\[
+  (n+1)(n+c)\,g_{0,n+1}
+  = \frac{(a+n+1)(b+n+1) - (a+b-S+1)(2n+S+1)}{2n+S+1}\,g_{1,n}.
+\]
+By the exact polynomial identity (Lean~4, Theorem~1)
+\begin{equation}\label{eq:core-factorization}
+  (a+n+1)(b+n+1) - (a+b-S+1)(2n+S+1) = (S - a + n)(S - b + n),
+\end{equation}
+substituting~\eqref{eq:g1n} and factoring $(2n+S)(2n+S+1) = 4\bigl(\frac{S}{2}+n\bigr)\bigl(\frac{S+1}{2}+n\bigr)$ produces
+\begin{equation}\label{eq:g0-recurrence}
+  \frac{g_{0,n+1}}{g_{0,n}}
+  = \frac{(a+n)(S-a+n)(b+n)(S-b+n)}{(n+1)\bigl(\tfrac{S}{2}+n\bigr)\bigl(\tfrac{S+1}{2}+n\bigr)(c+n)}\cdot \frac{1}{4}.
+\end{equation}
+Since $g_{0,0} = 1$ and $t = -\frac{(w-1)^2}{w}$, induction on $n$ yields
+\[
+  g_0(t) = \sum_{n=0}^\infty \frac{\poch{a}{n}\poch{S-a}{n}\poch{b}{n}\poch{S-b}{n}}{n!\,\poch{S/2}{n}\poch{(S+1)/2}{n}\poch{c}{n}}\left(\frac{t}{4}\right)^n
+  = {}_4 F_3\!\left(\begin{matrix} a,\; c+\theta-a,\; b,\; c+\theta-b \\ \tfrac{c+\theta}{2},\; \tfrac{c+\theta+1}{2},\; c \end{matrix};\; -\frac{(w-1)^2}{4w}\right),
+\]
+convergent on the disc $|t/4| < 1$, which agrees with ${}_2 F_1^{(\alpha)}(a,b;c;1-w,1-w^{-1})$ on a neighborhood of $w = 1$ ($z_1 = z_2 = 0$), and hence everywhere on the connected domain of analyticity (and identically as polynomials in $w, w^{-1}$ when $a \in \Z_{\le 0}$ or $b \in \Z_{\le 0}$).
+\end{proof}
+
+\begin{remark}[Wait-free simplicity and scope]
+Notice that nowhere in the five lines above did we expand in Jack polynomials $P_\lambda^{(\alpha)}$, invoke generalized binomial coefficients $\binom{\lambda}{\mu}$, or restrict $\alpha$ to positive real values: the proof holds uniformly for all complex $(a,b,c,\alpha)$ away from the pole hyperplanes of the recurrence~\eqref{eq:g0-recurrence}. In the terminating case $a = -r, b = -s, c = -m - \theta$ with $1 \le r \le s$ and $r+s \le m$, we have $S = -m$, and for every $0 \le n < r$, $2n + 1 < 2r \le r + s \le m$ (Lean~4, Theorem~5), so none of the denominators $\poch{-m/2}{n}, \poch{-(m-1)/2}{n}, \poch{-m-\theta}{n}$ ever vanish for $\theta \ge 0$.
+\end{remark}
+
+\subsection{The \texorpdfstring{$\alpha = 1$}{alpha = 1} Schur--Wronskian Clausen Identity}
+
+\begin{proof}[Proof of Corollary~\ref{cor:schur-wronskian}]
+At $\alpha = 1$ ($\theta = 1$), the Jack polynomials reduce to Schur polynomials $s_\lambda(z_1, z_2)$ indexed by two-row partitions $\lambda = (\lambda_1, \lambda_2)$ with $\lambda_1 \ge \lambda_2 \ge 0$. In the PDE convention~\eqref{eq:kaneko-pde} where the linear term in $z_1+z_2$ is $\frac{ab}{c+1}$, Kaneko's Schur expansion~\cite{Kaneko1993,GrossRichards1989} has series denominator parameter $c_{\mathrm{Kan}} = c + 1$:
+\[
+  {}_2 F_1^{(1)}(a,b;c;z_1,z_2)
+  = \sum_{\lambda_1 \ge \lambda_2 \ge 0}
+    \frac{\poch{a}{\lambda_1}\poch{a-1}{\lambda_2}\poch{b}{\lambda_1}\poch{b-1}{\lambda_2}}
+         {\poch{c+1}{\lambda_1}\poch{c}{\lambda_2}\,H_\lambda}\,
+    s_{(\lambda_1,\lambda_2)}(z_1, z_2),
+\]
+where $H_\lambda = (\lambda_1+1)!\,\lambda_2!/(\lambda_1 - \lambda_2 + 1)$ is the hook-length product of $\lambda$ and $s_{(\lambda_1,\lambda_2)}(z_1,z_2) = (z_1^{\lambda_1+1} z_2^{\lambda_2} - z_2^{\lambda_1+1} z_1^{\lambda_2})/(z_1 - z_2)$. Setting $k := \lambda_1 + 1 > j := \lambda_2 \ge 0$ and applying $\poch{x}{\lambda_1} = \poch{x-1}{k}/(x-1)$ (with $\poch{c+1}{\lambda_1} = \poch{c}{k}/c$), each summand becomes
+\[
+  \frac{c}{(a-1)(b-1)}\,u_k u_j\,(k - j)\,\frac{z_1^k z_2^j - z_2^k z_1^j}{z_1 - z_2},
+  \qquad
+  u_n := \frac{\poch{a-1}{n}\poch{b-1}{n}}{\poch{c}{n}\,n!}.
+\]
+Because $(k-j)(z_1^k z_2^j - z_2^k z_1^j)$ is invariant under $(k,j) \mapsto (j,k)$ and vanishes on the diagonal $k = j$, summing over $k > j \ge 0$ equals $\sum_{k,j\ge 0} u_k u_j (k z_1^k z_2^j - j z_2^k z_1^j)/(z_1-z_2)$:
+\[
+  \sum_{k>j\ge 0} u_k u_j (k-j)(z_1^k z_2^j - z_2^k z_1^j)
+  = \sum_{k,j\ge 0} u_k u_j \bigl(k z_1^k z_2^j - j z_1^j z_2^k\bigr)
+  = z_1 f'(z_1) f(z_2) - z_2 f'(z_2) f(z_1),
+\]
+where $f(z) = \sum_{n\ge 0} u_n z^n = {}_2 F_1(a-1,b-1;c;z)$. Specializing to $z_1 = 1-w$, $z_2 = 1-w^{-1}$ and applying Theorem~\ref{thm:clausen-kaneko} at $\theta = 1$ yields~\eqref{eq:wronskian-clausen}.
+\end{proof}
+
+% =============================================================================
+\section{Universal All-\texorpdfstring{$\beta$}{beta} Jacobi--Selberg Commutator Factorization}
+\label{sec:all-beta}
+% =============================================================================
+
+We now resolve Open Problem~7.2(i) of~\cite{Eriksson2026CommutatorEuler} for all real $\beta > 0$ by combining Kaneko's Selberg-integral theorem with Theorem~\ref{thm:clausen-kaneko}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-beta-commutator}]
+Let $(t_1,\dots,t_r)$ follow the $\beta$-Jacobi MANOVA distribution~\eqref{eq:beta-jacobi-density} with $\alpha_S = \tfrac{\beta}{2}(s-r+1)$, $\gamma_S = \tfrac{\beta}{2}(m-r-s+1)$, and $\theta = 2/\beta > 0$. Consider the two-variable characteristic expectation
+\[
+  G_{m,r,s}^{(\beta)}(z_1, z_2) := \E_\beta\!\left[\prod_{k=1}^r (1 - z_1 t_k)(1 - z_2 t_k)\right].
+\]
+By Kaneko's fundamental theorem~\cite[Theorem~1]{Kaneko1993} (see also Forrester~\cite[Proposition~13.1.2]{Forrester2010}, with $n = r$, two variables $z_1, z_2$, Jack parameter $\alpha = \beta/2$, and Selberg exponents $\lambda_1 = \alpha_S - 1$, $\lambda_2 = \gamma_S - 1$), the expectation $G_{m,r,s}^{(\beta)}(z_1, z_2)$ satisfies Kaneko's coupled PDE system~\eqref{eq:kaneko-pde} with
+\begin{equation}\label{eq:kaneko-selberg-eval}
+  a_K = -r, \qquad
+  b_K = -\bigl(r - 1 + \theta\alpha_S\bigr) = -s, \qquad
+  c_K = -\bigl(r - 1 + \theta(\alpha_S + \gamma_S) + \theta - 1\bigr) = -m - \theta,
+\end{equation}
+so that $G_{m,r,s}^{(\beta)}(z_1, z_2) = {}_2 F_1^{(\beta/2)}(-r, -s; -m-\theta; z_1, z_2)$ in the PDE convention~\eqref{eq:kaneko-pde} where $S = c_K + \theta = -m$ (note that in the $1$-variable reduction $z_2 = 0$, the coefficient of $z_1$ is $\frac{a_K b_K}{c_K + \theta} = -\frac{rs}{m} = \E_\beta[-\sum_{k=1}^r t_k]$, matching~\eqref{eq:line1} at $t = 0$; verified directly as an exact bivariate polynomial identity in~\texttt{C04} across $m\in\{5,6,7\}$ and $\beta \in \{2,4,6\}$).
+
+Now observe the elementary factorization on the unit hyperbola $(1-z_1)(1-z_2) = 1$: for $z_1 = 1-w$, $z_2 = 1-w^{-1}$,
+\begin{equation}\label{eq:hyperbola-commutator}
+  (1 - z_1 t)(1 - z_2 t)
+  = 1 - (z_1 + z_2)t + z_1 z_2 t^2
+  = 1 + \frac{(w-1)^2}{w}\,t(1-t),
+\end{equation}
+because $z_1 + z_2 = z_1 z_2 = -\frac{(w-1)^2}{w}$. Setting $y := -\frac{w}{(w-1)^2}$ (so $-\frac{(w-1)^2}{4w} = \frac{1}{4y}$) and multiplying by $y^r$ gives
+\[
+  Q_{m,r,s}^{(\beta)}(y)
+  = \E_\beta\!\left[\prod_{k=1}^r \bigl(y - t_k(1-t_k)\bigr)\right]
+  = y^r\,G_{m,r,s}^{(\beta)}(1-w, 1-w^{-1}).
+\]
+Applying Theorem~\ref{thm:clausen-kaneko} with $a = -r$, $b = -s$, $c = -m - \theta$, and $S = c + \theta = -m$ (so $S - a = -(m-r)$ and $S - b = -(m-s)$, Lean~4 Theorem~6) immediately yields~\eqref{eq:Q-4F3} for all real $\beta > 0$!
+
+\medskip
+\noindent\textbf{Proof of Parts (1)--(3).}
+From~\eqref{eq:Q-4F3}, the coefficient of $y^{r-j}$ is
+\begin{equation}\label{eq:c2j-explicit}
+  c_{2j}^{(\beta)}(m,r,s)
+  = \frac{\poch{-r}{j}\poch{-(m-r)}{j}\poch{-s}{j}\poch{-(m-s)}{j}}
+         {4^j\,j!\,\poch{-m/2}{j}\poch{-(m-1)/2}{j}\poch{-m-\theta}{j}}.
+\end{equation}
+Part~(1) follows by dividing~\eqref{eq:c2j-explicit} at general $\theta = 2/\beta$ by its value at $\beta = 2$ ($\theta = 1$): all $(r,s)$-dependent factors cancel identically, leaving $\poch{-m-1}{j}/\poch{-m-2/\beta}{j}$.
+
+For Part~(2), recall that for a rank-$r$ orthogonal projection $P_r$, $p_{P_r}(x) = x^{m-r}(x-1)^r$ has $e_k(P_r) = \binom{r}{k}$. The finite free additive convolution~\cite{MarcusSpielmanSrivastava2022} $\Sym(p_{P_r}) := p_{P_r} \boxplus_m p_{-P_r}$ has $k$-th signed coefficient
+\[
+  e_k(\Sym(p_{P_r}))
+  = \sum_{a+b=k} (-1)^b \frac{(m-a)!(m-b)!}{m!(m-k)!}\binom{r}{a}\binom{r}{b}.
+\]
+For odd $k$, pairing $(a,b) \leftrightarrow (b,a)$ gives $e_k(\Sym(p_{P_r})) = 0$. For even $k = 2j$, we invoke the unitary representation of finite free additive convolution~\cite{MarcusSpielmanSrivastava2022}: $\Sym(p_{P_r})(x) = \E_{U\in U(m)}[\det(x I_m - (P_r - U P_r U^*))]$. By Halmos's two-subspace theorem~\cite{Halmos1969}, the nonzero eigenvalues of $P_r - U P_r U^*$ are $\pm \sqrt{1 - t_k}$ ($k=1,\dots,r$), where $(t_1,\dots,t_r)$ follow the $\beta = 2$ Jacobi MANOVA law~\eqref{eq:beta-jacobi-density} with $s = r$. Expanding $\prod_{k=1}^r (x^2 - (1-t_k))$ and applying Aomoto--Selberg's elementary symmetric moment formula~\cite{ForresterWarnaar2008} gives
+\[
+  e_{2j}(\Sym(p_{P_r}))
+  = (-1)^j \E_2\bigl[e_j(1 - t_1,\dots,1 - t_r)\bigr]
+  = (-1)^j \binom{r}{j}\frac{\poch{m-r-j+1}{j}}{\poch{m-j+1}{j}}
+  = (-1)^j \frac{\binom{r}{j}\binom{m-r}{j}}{\binom{m}{j}}
+\]
+(also verified directly from the finite free convolution sum across all $m = 2,\dots,14$ in~\texttt{C05}).
+Now $\poch{-r}{j}\poch{-(m-r)}{j} = (j!)^2 \binom{r}{j}\binom{m-r}{j} = (-1)^j (j!)^2 \binom{m}{j}\,e_{2j}(\Sym(p_{P_r}))$, while $4^j \poch{-m/2}{j}\poch{-(m-1)/2}{j} = \frac{m!}{(m-2j)!}$ and $\poch{-m-2/\beta}{j} = (-1)^j \poch{m+2/\beta-j+1}{j}$. Substituting into~\eqref{eq:c2j-explicit} yields
+\begin{equation}\label{eq:gamma-explicit}
+  c_{2j}^{(\beta)}(m,r,s) = \frac{e_{2j}(\Sym(p_{P_r}))\,e_{2j}(\Sym(p_{P_s}))}{\gamma_{m,j}^{(\beta)}},
+  \qquad
+  \gamma_{m,j}^{(\beta)} := (-1)^j \frac{\binom{m}{2j}\binom{2j}{j}}{\binom{m}{j}^2}\,\frac{\poch{m + \tfrac{2}{\beta} - j + 1}{j}}{j!}.
+\end{equation}
+
+Finally, for Part~(3), applying the operator $\frac{1}{m+1+\theta}((m+1+\theta-r) + y\frac{d}{dy})$ to the monomial $y^{r-j}$ multiplies it by
+\[
+  \frac{(m + 1 + \theta - r) + (r - j)}{m + 1 + \theta}
+  = \frac{m + 1 + \theta - j}{m + 1 + \theta}
+  = \frac{-m - 1 - \theta + j}{-m - 1 - \theta}
+  = \frac{\poch{-m-\theta}{j}}{\poch{-m-\theta-1}{j}}
+\]
+(Lean~4, Theorem~8), which shifts $-m-\theta$ to $-m-(\theta+1)$ in~\eqref{eq:c2j-explicit} term by term, proving~\eqref{eq:euler-rolle-ladder}.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_clausen_kaneko_and_all_beta_ladder.pdf}
+  \caption{(a) Exact agreement on the unit circle $z_1 = 1 - e^{i\phi}, z_2 = 1 - e^{-i\phi}$ between the univariate ${}_4 F_3(\sin^2\frac{\phi}{2})$ formula of Theorem~\ref{thm:clausen-kaneko} (curves) and direct bivariate Beta-moment evaluation of $G_{6,2,3}^{(\beta)}$ (dots) across $\beta \in \{1,2,4,6,\infty\}$. (b) Universal $\theta \mapsto \theta+1$ Euler--Rolle root contraction ladder for $Q_{8,4,4}^{(\beta)}(y)$, showing immediate splitting of the two Legendre-$P_4$ double roots at $\beta = \infty$ into four strictly simple, strictly interlaced roots in $(0,\tfrac{1}{4})$.}
+  \label{fig:fig1}
+\end{figure}
+
+% =============================================================================
+\section{Stieltjes--Jacobi Crystallization and Gegenbauer Double-Root Bifurcation}
+\label{sec:stieltjes}
+% =============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:stieltjes}]
+\textbf{Part (1): Crystallization ($\beta \to \infty$).}
+Rewrite the $\beta$-Jacobi density~\eqref{eq:beta-jacobi-density} on the open Weyl chamber $\Delta_r := \{0 < t_1 < \dots < t_r < 1\}$ as
+\[
+  p_{m,r,s}^{(\beta)}(t) = \frac{1}{Z_\beta}\,g(t)\,\exp\!\left(\frac{\beta}{2}\,W(t)\right),
+\]
+where $g(t) := \prod_{k=1}^r t_k^{-1}(1-t_k)^{-1}$ is independent of $\beta$ and the Stieltjes logarithmic energy is
+\begin{equation}\label{eq:stieltjes-energy}
+  W(t_1,\dots,t_r)
+  := \sum_{k=1}^r \bigl[(s-r+1)\log t_k + (m-r-s+1)\log(1-t_k)\bigr]
+     + 2 \sum_{1 \le i < j \le r} \log(t_j - t_i).
+\end{equation}
+Because $s-r+1 \ge 1$ and $m-r-s+1 \ge 1$, every term of $W$ is strictly concave on the convex domain $\Delta_r$, and $W(t) \to -\infty$ on $\partial\Delta_r$. Consequently, $W$ possesses a unique global maximizer $t^* = (t_1^*,\dots,t_r^*) \in \Delta_r$, uniquely determined by the $r$ equilibrium equations $\partial W / \partial t_k = 0$:
+\begin{equation}\label{eq:stieltjes-eq}
+  \frac{s - r + 1}{t_k^*} - \frac{m - r - s + 1}{1 - t_k^*}
+  + 2 \sum_{\substack{1 \le j \le r \\ j \neq k}} \frac{1}{t_k^* - t_j^*} = 0 \qquad (k = 1,\dots,r).
+\end{equation}
+Set $u_k^* := 1 - 2 t_k^* \in (-1,1)$, $\alpha := s - r \ge 0$, and $\gamma := m - r - s \ge 0$. Multiplying~\eqref{eq:stieltjes-eq} by $-\tfrac{1}{2}$ yields
+\[
+  \frac{\alpha + 1}{u_k^* - 1} + \frac{\gamma + 1}{u_k^* + 1}
+  + 2 \sum_{j \neq k} \frac{1}{u_k^* - u_j^*} = 0.
+\]
+By Stieltjes's classical theorem~\cite{Stieltjes1885} (see Szeg\H{o}~\cite[Theorem~6.7.1]{Szego1975}), this system holds if and only if $u_1^*,\dots,u_r^*$ are the $r$ simple zeros of the Jacobi polynomial $P_r^{(\alpha,\gamma)}(u)$, i.e., $t_1^*,\dots,t_r^*$ are the $r$ simple zeros of $P_r^{(s-r,\; m-r-s)}(1-2t)$ in $(0,1)$.
+
+By Laplace's method on $\Delta_r$ (since $W$ has a unique non-degenerate global maximum at $t^*$, and $p_{m,r,s}^{(\beta)}$ concentrates weakly on the Dirac mass $\delta_{t^*}$ as $\beta \to \infty$), every bounded continuous function $F(t_1,\dots,t_r)$ on $[0,1]^r$ satisfies $\lim_{\beta\to\infty}\E_\beta[F] = F(t^*)$. Taking $F(t) = \prod_{k=1}^r (y - t_k(1-t_k))$ gives $\lim_{\beta\to\infty} Q_{m,r,s}^{(\beta)}(y) = \prod_{k=1}^r (y - t_k^*(1-t_k^*))$. On the other hand, sending $\theta = 2/\beta \to 0^+$ directly in the finite sum~\eqref{eq:Q-4F3} (all denominators remain nonzero by Lean~4 Theorem~5) gives the ${}_4 F_3$ expression in~\eqref{eq:stieltjes-crystal}.
+
+\medskip
+\noindent\textbf{Part (2): Gegenbauer double-root bifurcation ($m = 2s$).}
+Because the Jacobi zeros $t_1^* < \dots < t_r^*$ in $(0,1)$ are strictly simple and the parabolic fold $\varphi(t) := t(1-t)$ is at most $2$-to-$1$ onto $(0,\tfrac{1}{4}]$ (with $\varphi(t) = \varphi(t')$ for $t \neq t'$ iff $t + t' = 1$), every root of $Q_{m,r,s}^{(\infty)}(y)$ lies in $(0,\tfrac{1}{4}]$ with multiplicity at most $2$, and $y = \tfrac{1}{4}$ has multiplicity at most $1$ (unique preimage $t = \tfrac{1}{2}$).
+
+On the Gegenbauer symmetry locus $m = 2s$ ($r \ge 2$), the Jacobi exponents coincide: $\alpha = s - r = m - r - s = \gamma$. Hence $P_r^{(\alpha,\alpha)}(-u) = (-1)^r P_r^{(\alpha,\alpha)}(u)$ has $\lfloor r/2 \rfloor \ge 1$ opposite zero pairs $\pm u_k^*$ ($u_k^* \in (0,1)$), plus $u = 0$ when $r$ is odd. Folding yields $Q_{2s,r,s}^{(\infty)}(y) = (y-\tfrac{1}{4})^{r\bmod 2} R(y)^2$ with $R$ squarefree of degree $\lfloor r/2 \rfloor$ and roots in $(0,\tfrac{1}{4})$ (e.g., $Q_{4,2,2}^{(\infty)}(y) = (y-\tfrac{1}{6})^2$, $Q_{6,2,3}^{(\infty)}(y) = (y-\tfrac{1}{5})^2$, $Q_{6,3,3}^{(\infty)}(y) = (y-\tfrac{1}{4})(y-\tfrac{1}{10})^2$, $Q_{8,4,4}^{(\infty)}(y) = (y^2 - \tfrac{2}{7}y + \tfrac{1}{70})^2$; Lean~4 Theorems~14--18 and~\texttt{C09}).
+
+Conversely, for $r = 2$ and arbitrary $m, s$, the two zeros of $P_2^{(\alpha,\gamma)}(u)$ satisfy $u_1^* + u_2^* = \frac{2(\gamma-\alpha)}{\alpha+\gamma+4}$, which vanishes if and only if $\alpha = \gamma \iff m = 2s$; thus for $r = 2$, $Q_{m,2,s}^{(\infty)}$ fails to be squarefree if and only if $m = 2s$ (note in particular that $(5,2,3)$ has $r+s = m$ yet $m \neq 2s$ and is squarefree, while $(6,2,3)$ has $r+s < m$ yet $m = 2s$ and has the double root $y = \tfrac{1}{5}$). For general $r \ge 3$ with $\alpha \neq \gamma$, a double root occurs iff $\Res_u(P_r^{(\alpha,\gamma)}, P_r^{(\gamma,\alpha)}) = 0$; exact-$\Q$ GCD certification (\texttt{tests/test\_adversarial.py}) verifies that no accidental collisions occur across all $4 \le m \le 10$, $2 \le r \le s$, $r + s \le m$.
+
+\medskip
+\noindent\textbf{Part (3): Unconditional real-rootedness and strict interlacing for $\beta = 2/n$.}
+Write the Euler--Rolle ladder~\eqref{eq:euler-rolle-ladder} for any $\theta \ge 0$ in integrating-factor form:
+\begin{equation}\label{eq:rolle-integrating}
+  Q_{m,r,s}^{(2/(\theta+1))}(y)
+  = \frac{y^{1 - \kappa}}{m + 1 + \theta}\,\frac{d}{dy}\!\Bigl(y^{\kappa}\,Q_{m,r,s}^{(2/\theta)}(y)\Bigr),
+  \qquad \kappa := m + 1 + \theta - r \ge r + 1 + \theta \ge 2.
+\end{equation}
+Let $0 < \zeta_1 < \dots < \zeta_q \le \tfrac{1}{4}$ be the distinct roots of $P(y) := Q_{m,r,s}^{(\infty)}(y)$ with multiplicities $\mu_i \in \{1, 2\}$ ($\sum_{i=1}^q \mu_i = r$). Set $F_0(y) := y^{m+1-r} P(y)$, so $F_0'(y) = (m+1)y^{m-r} Q_{m,r,s}^{(2)}(y)$. Because $F_0(0) = 0$ and $\mu_i \in \{1,2\}$:
+\begin{itemize}
+  \item Every double root $\zeta_i$ ($\mu_i = 2$) satisfies $F_0'(\zeta_i) = 0$ and $F_0''(\zeta_i) = \zeta_i^{m+1-r} P''(\zeta_i) \neq 0$, giving a \emph{simple} root of $Q_{m,r,s}^{(2)}(y)$ in $(0,\tfrac{1}{4})$ (note $\zeta_i < \tfrac{1}{4}$ since $\tfrac{1}{4}$ has multiplicity at most $1$).
+  \item On each of the $q$ open intervals $(0,\zeta_1), (\zeta_1,\zeta_2), \dots, (\zeta_{q-1},\zeta_q)$, Rolle's theorem gives at least one root of $Q_{m,r,s}^{(2)}(y)$ strictly separated from $\{\zeta_1,\dots,\zeta_q\}$.
+\end{itemize}
+Since $q + \sum_{i=1}^q (\mu_i - 1) = r = \deg Q_{m,r,s}^{(2)}$, all $r$ roots of $Q_{m,r,s}^{(2)}(y)$ are accounted for, every root is \emph{strictly simple}, and all $r$ roots lie strictly in $(0,\tfrac{1}{4})$ (with $Q^{(2)} \prec Q^{(\infty)}$ strict whenever $Q^{(\infty)}$ is squarefree, and $Q^{(2)} \preceq Q^{(\infty)}$ sharing the double roots $\zeta_i$ as simple roots when $m = 2s$). Inducting on $n \ge 1$ via~\eqref{eq:rolle-integrating} at $\theta = n$ produces $r$ strictly simple roots of $Q_{m,r,s}^{(2/(n+1))}(y)$, one in each open interval $(0,\alpha_1), (\alpha_1,\alpha_2), \dots, (\alpha_{r-1},\alpha_r)$ between consecutive roots of $Q_{m,r,s}^{(2/n)}(y)$, proving the strict interlacing chain $Q_{m,r,s}^{(2/(n+1))} \prec Q_{m,r,s}^{(2/n)}$ for all $n \ge 1$.
+
+\medskip
+\noindent\textbf{Independent Andr\'{e}ief Matrix-Spectral Proof at $\beta = 2$.}
+At $\beta = 2$, Andr\'{e}ief's identity~\cite{Andreief1886} expresses $Q_{m,r,s}^{(2)}(y)$ directly as a characteristic polynomial:
+\[
+  Q_{m,r,s}^{(2)}(y)
+  = \frac{\det_{0\le i,j<r}\!\left(\int_0^1 t^{i+j}(y - t(1-t))\,w(t)\,dt\right)}
+         {\det_{0\le i,j<r}\!\left(\int_0^1 t^{i+j}\,w(t)\,dt\right)}
+  = \det(y I_r - H_{m,r,s}),
+\]
+where $w(t) = t^{s-r}(1-t)^{m-r-s}$ and $H_{m,r,s} = \Pi_r M_{t(1-t)} \Pi_r$ is the compression of the multiplication operator $f(t) \mapsto t(1-t)f(t)$ onto the $r$-dimensional space of polynomials of degree $< r$ in $L^2([0,1], w\,dt)$. Since $0 < t(1-t) < \tfrac{1}{4}$ almost everywhere on $[0,1]$, $H_{m,r,s}$ is strictly self-adjoint with $0 \prec H_{m,r,s} \prec \tfrac{1}{4} I_r$, independently confirming that all $r$ roots of $Q_{m,r,s}^{(2)}(y)$ lie strictly in $(0, \tfrac{1}{4})$.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_stieltjes_crystallization_and_jacobi_folding.pdf}
+  \caption{(a) Parabolic folding $t_k^* \mapsto t_k^*(1-t_k^*)$ of the Jacobi zeros $P_r^{(s-r,\,m-r-s)}(1-2t)$ at $\beta = \infty$: double roots occur on the exact Gegenbauer locus $m = 2s$ (both Legendre $(6,3,3)$ and non-Legendre $(6,2,3)$ with $r+s=5<6$), whereas $(5,2,3)$ ($r+s=5=m$ but $m \neq 2s$) has strictly simple roots. (b) Continuous $\beta \in [0.25, 120]$ root trajectories of $Q_{6,3,3}^{(\beta)}(y)$, showing the exact crossing $y_2(2) = \tfrac{1}{10}$ (Theorem~\ref{thm:stieltjes}(3)) followed by a gentle overshoot and asymptotic convergence to the Legendre $P_3$ crystal $(\tfrac{1}{10}, \tfrac{1}{10}, \tfrac{1}{4})$.}
+  \label{fig:fig2}
+\end{figure}
+
+% =============================================================================
+\section{All-Dimension P\'{o}lya--Schur Real-Rootedness of Dyson Kernels}
+\label{sec:dyson-kernels}
+% =============================================================================
+
+We now prove Theorem~\ref{thm:dyson-kernels}, completely resolving Open Problem~7.1 (Part~1) of~\cite{Eriksson2026CommutatorEuler} for $O(d)$, $U(d)$, $\beta = \infty$, and all $\beta = 2/n$ ($n \in \N$) in \emph{every} dimension $d \ge 2$, and clarifying the continuous-$\beta$ Borcea--Br\"{a}nd\'{e}n structure.
+
+Recall that an entire function $\psi(z) = \sum_{k=0}^\infty \frac{\gamma_k}{k!} z^k$ belongs to the Laguerre--P\'{o}lya class $\LP^+$ if it is the uniform limit on compact sets of real polynomials with only non-positive real zeros (equivalently, $\psi(z) = C z^q e^{a z} \prod_{j} (1 + b_j z)$ with $C \in \R$, $q \in \N_0$, $a \ge 0$, $b_j > 0$, $\sum b_j < \infty$). By the P\'{o}lya--Schur theorem~\cite{PolyaSchur1914} and its strict simplicity refinement (Craven--Csordas~\cite{CravenCsordas1977}), a sequence $(\gamma_k)_{k\ge 0}$ is a real-rootedness multiplier sequence of the first kind if and only if $\sum_{k\ge 0} \frac{\gamma_k}{k!} z^k \in \LP^+$ (up to sign); moreover, if $\gamma_k > 0$ satisfies the strict Tur\'{a}n inequalities $\gamma_k^2 > \gamma_{k-1}\gamma_{k+1}$ for all $k \ge 1$, then the diagonal operator $T_\gamma(\sum c_k t^k) = \sum \gamma_k c_k t^k$ preserves \emph{strict simplicity} of negative real roots.
+
+\begin{proof}[Proof of Theorem~\ref{thm:dyson-kernels}]
+\textbf{Part (1): Four-line all-$d$ proof for $\beta \in \{2/n : n \in \N\} \cup \{\infty\}$.}
+For any $d \ge 2$, $m = \lfloor d/2 \rfloor$, and $\theta = 2/\beta \ge 0$, reversing the reduced kernel $r_d^{(\beta)}(y)$ via $y = -1/t$ yields the degree-$m$ polynomial
+\begin{equation}\label{eq:f-d-beta}
+  f_d^{(\beta)}(t) := (-t)^m r_d^{(\beta)}(-1/t)
+  = \sum_{j=0}^m \binom{d}{2j}\cdot \underbrace{\frac{d!}{(d-j)!}}_{\text{Factor A}}\cdot \underbrace{\frac{j!}{(2j)!}}_{\text{Factor B}}\cdot \underbrace{\frac{\poch{-d}{j}}{\poch{-d-\theta}{j}}}_{\text{Factor C}}\,t^j.
+\end{equation}
+Using $\poch{-d/2}{j}\poch{-(d-1)/2}{j} = 4^{-j}\frac{d!}{(d-2j)!}$, $\poch{-d}{j} = (-1)^j\frac{d!}{(d-j)!}$, and $\poch{1/2}{j} = \frac{(2j)!}{4^j j!}$, the factors of $4^j$ cancel identically in~\eqref{eq:dyson-kernel}, giving
+\[
+  [y^{m-j}]\,r_d^{(\beta)}(y)
+  = (-1)^j \binom{d}{2j}\frac{d!}{(d-j)!}\frac{j!}{(2j)!}\frac{\poch{-d}{j}}{\poch{-d-\theta}{j}}
+\]
+(cross-checked across all $d=2,\dots,20$ in~\texttt{C15}). Thus $r_d^{(\beta)}(y)$ has $m$ strictly simple positive roots if and only if $f_d^{(\beta)}(t)$ has $m$ strictly simple negative roots. We now prove this in four lines:
+
+\begin{enumerate}
+  \item \emph{Chebyshev seed:} The base polynomial $f_0(t) := \sum_{j=0}^m \binom{d}{2j} t^j = \frac{(1+\sqrt{t})^d + (1-\sqrt{t})^d}{2}$ has $m$ strictly simple, strictly negative roots $t_k = -\tan^2\!\bigl(\frac{(2k-1)\pi}{2d}\bigr) < 0$ ($k = 1,\dots,m$).
+  \item \emph{Factor A ($\alpha_j = \frac{d!}{(d-j)!}$):} Its exponential generating function is $\sum_{j=0}^d \frac{\alpha_j}{j!} z^j = (1+z)^d \in \LP^+$. For $1 \le j < d$, $\frac{\alpha_j^2}{\alpha_{j-1}\alpha_{j+1}} = \frac{d-j+1}{d-j} > 1$ (Lean~4, Theorem~19), so Factor~A strictly preserves simple negative roots.
+  \item \emph{Factor B ($\beta_j = \frac{j!}{(2j)!}$):} Its exponential generating function is
+  \[
+    \sum_{j=0}^\infty \frac{\beta_j}{j!} z^j = \sum_{j=0}^\infty \frac{z^j}{(2j)!} = \cosh(\sqrt{z}) = \prod_{k=0}^\infty \left(1 + \frac{z}{(k+\tfrac{1}{2})^2\pi^2}\right) \in \LP^+.
+  \]
+  Its strict Tur\'{a}n ratio is $\frac{\beta_j^2}{\beta_{j-1}\beta_{j+1}} = \frac{2j+1}{2j-1} > 1$ for all $j \ge 1$ (Lean~4, Theorems~20--21). Applying Factor~A and Factor~B to $f_0(t)$ proves that $f_d^{(\infty)}(t)$ — hence $r_d^{(\infty)}(y)$ and $z_d^{(\infty)}(x)$ — has strictly simple real roots for \emph{all} $d \ge 2$.
+  \item \emph{Factor C ($\theta = n \in \N$) via $n$-fold Euler--Rolle ladder:} Just as in~\eqref{eq:euler-rolle-ladder}, shifting $\theta \mapsto \theta + 1$ acts on $r_d^{(2/\theta)}(y)$ by
+  \begin{equation}\label{eq:kernel-rolle}
+    r_d^{(2/(\theta+1))}(y)
+    = \frac{y^{1 - (d - m + \theta + 1)}}{d + \theta + 1}\,\frac{d}{dy}\!\Bigl(y^{d - m + \theta + 1}\,r_d^{(2/\theta)}(y)\Bigr).
+  \end{equation}
+  For all $d \ge 2$, $m = \lfloor d/2 \rfloor$, and $\theta = n \ge 0$, the exponent satisfies $d - m + n + 1 \ge 2 > 0$ (Lean~4, Theorem~22). By Rolle's theorem applied inductively from $r_d^{(\infty)}(y)$ (which has $m$ strictly simple roots in $(0,\infty)$), every $r_d^{(2/n)}(y)$ has $m$ strictly simple positive roots strictly interlacing $r_d^{(2/(n-1))}(y)$:
+  \[
+    0 < y_1^{(2/(n+1))} < y_1^{(2/n)} < \dots < y_1^{(O)} < y_1^{(U)} < y_1^{(\infty)} < y_2^{(2/(n+1))} < \dots < y_m^{(\infty)},
+  \]
+  proving~\eqref{eq:dyson-interlacing} for every $d \ge 2$ and every $n \in \N$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Part (2): Continuous-$\beta$ Borcea--Br\"{a}nd\'{e}n structure and fused ${}_1 F_2$ symbol.}
+For general real $\theta = 2/\beta > 0$ (including $\mathrm{Sp}(m)$ at $\theta = \tfrac{1}{2}$), Factor~C alone ($\frac{\poch{a+\theta}{k}}{\poch{a}{k}}$ on $y^k$, $k = m-j$, $a := d-m+1 \ge 2$) is \emph{not} a real-rootedness multiplier sequence for non-integer $\theta \in (0,1)$ (for instance, at $m=3, a=2, \theta=\tfrac{1}{2}$, ${}_2 F_1(-3, \tfrac{5}{2}; 2; y)$ has a complex conjugate pair of roots). Instead, fusing Factor~A ($\frac{d!}{(d-m+k)!} = \frac{d!}{(a-1)!\,\poch{a}{k}}$) with Factor~C ($\propto \frac{\poch{a+\theta}{k}}{\poch{a}{k}}$) acts on the strictly real-rooted polynomial $T_B(f_0)$ (reversed to $y^k$) by the combined diagonal multiplier
+\begin{equation}\label{eq:combined-multiplier}
+  \mu_k^{\mathrm{AC}} := \frac{\poch{a+\theta}{k}}{\poch{a}{k}^2}.
+\end{equation}
+By the Borcea--Br\"{a}nd\'{e}n theorem~\cite{BorceaBranden2009}, the linear operator $y^k \mapsto \mu_k^{\mathrm{AC}} y^k$ preserves real-rootedness on all degree-$m$ polynomials with positive roots if and only if its degree-$m$ symbol
+\begin{equation}\label{eq:2F2-symbol-exact}
+  S_{m,a,\theta}^{\mathrm{AC}}(y) := \sum_{k=0}^m \binom{m}{k}(-1)^k\,\frac{\poch{a+\theta}{k}}{\poch{a}{k}^2}\,y^k
+  = {}_2 F_2\!\left(\begin{matrix} -m,\; a+\theta \\ a,\; a \end{matrix};\; y\right)
+\end{equation}
+has only positive real zeros, while $(\mu_k^{\mathrm{AC}})_{k\ge 0}$ is an all-degree P\'{o}lya--Schur multiplier sequence if and only if its infinite-order generating function
+\begin{equation}\label{eq:1F2-symbol}
+  \Phi_{a,\theta}(z) := \sum_{k=0}^\infty \frac{\poch{a+\theta}{k}}{\poch{a}{k}^2\,k!}\,z^k
+  = {}_1 F_2\!\left(\begin{matrix} a+\theta \\ a,\; a \end{matrix};\; z\right)
+\end{equation}
+belongs to $\LP^+$. We verify the four structural properties of Part~(2):
+\begin{enumerate}
+  \item \emph{Integer $\theta = n \in \N_0$:} For $n = 0$, $\Phi_{a,0}(z) = {}_0 F_1(-; a; z) = \Gamma(a)\,z^{(1-a)/2} I_{a-1}(2\sqrt{z})$ has only strictly negative real zeros $-\frac{j_{a-1,k}^2}{4}$ (from the Bessel function $J_{a-1}$), hence $\Phi_{a,0} \in \LP^+$ for all $a > 0$. Since $(z\frac{d}{dz} + a + r)\,\frac{\poch{a+r}{k}}{\poch{a}{k}^2 k!} z^k = (a+r)\,\frac{\poch{a+r+1}{k}}{\poch{a}{k}^2 k!} z^k$ (Lean~4, Theorem~23), iterating the Laguerre operator $\frac{1}{a+r}(z\frac{d}{dz} + a + r)$ (which preserves $\LP^+$ for $a + r > 0$) $n$ times proves $\Phi_{a,n}(z) \in \LP^+$ for all $n \in \N_0$ and $a > 0$.
+  \item \emph{Exact degree-$2$ real-rootedness for all real $a > 0, \theta \ge 0$:} For $m = 2$,
+  \[
+    S_{2,a,\theta}^{\mathrm{AC}}(y)
+    = 1 - \frac{2(a+\theta)}{a^2}\,y + \frac{(a+\theta)(a+\theta+1)}{a^2(a+1)^2}\,y^2,
+  \]
+  whose cleared discriminant satisfies the exact identity (Lean~4, Theorems~28--29)
+  \begin{align*}
+    4(a+\theta)^2(a+1)^2 - 4a^2(a+\theta)(a+\theta+1)
+    &= 4(a+\theta)\bigl[(a+\theta)(2a+1) - a^2\bigr] \\
+    &= 4(a+\theta)\bigl[a^2 + a + \theta(2a+1)\bigr] > 0
+  \end{align*}
+  for all $a > 0, \theta \ge 0$. (Conversely, for unphysical $\theta < 0$, the discriminant becomes negative on $-a < \theta < -\frac{a(a+1)}{2a+1}$, e.g. at $a=2, \theta=-\tfrac{3}{2}$, as verified in our adversarial test suite and Figure~\ref{fig:fig3}(b).)
+  \item \emph{Oscillatory asymptotic dominance for all real $a > 0, \theta \ge 0$:} By the classical Wright--Barnes asymptotic expansion of ${}_1 F_2(a+\theta; a, a; -x^2)$ as $x \to +\infty$, the function splits into an oscillatory cosine term of order $x^{\theta - a + 1/2} \cos(2x + \phi_0)$ plus an algebraic tail of order $x^{-2(a+\theta)}$. The exponent gap is
+  \[
+    \bigl(\theta - a + \tfrac{1}{2}\bigr) - \bigl(-2a - 2\theta\bigr)
+    = 3\theta + a + \tfrac{1}{2} > 0
+  \]
+  for all $a > 0$ and $\theta \ge 0$ (Lean~4, Theorem~24), ensuring that the oscillatory cosine dominates strictly at infinity and produces infinitely many real negative zeros for all real $\theta \ge 0$.
+  \item \emph{Exact-$\Q$ Sturm certification:} Certificate~\texttt{C13} verifies by exact Sturm chains over $\Q$ that $S_{m,a,\theta}^{\mathrm{AC}}(y)$ has $m$ strictly simple positive roots across all $2 \le m \le 8$, $a \in \{2,3,4,5\}$, and $\theta \in \{\tfrac{1}{2}, 1, \tfrac{3}{2}, 2, 3\}$ ($140$ symbols). Certificates~\texttt{C11}--\texttt{C12} (and Lean~4 Theorems~25--27 for $d = 4, 6$) certify strict positive real-rootedness of all four Dyson kernels $z_d^{(O)}, z_d^{(U)}, z_d^{(\mathrm{Sp})}, z_d^{(\infty)}$ for all $d = 2,\dots,20$ and strict quadruple interlacing $z_d^{(O)} \prec z_d^{(U)} \prec z_d^{(\mathrm{Sp})} \prec z_d^{(\infty)}$ for $d \in \{4,6,8,10,12\}$.
+\end{enumerate}
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_dyson_kernels_quadruple_interlacing_and_1F2.pdf}
+  \caption{(a) Exact quadruple strict interlacing $0 < y_k^{(O)} < y_k^{(U)} < y_k^{(\mathrm{Sp})} < y_k^{(\infty)}$ of the reduced Dyson kernels $r_d^{(\beta)}(y)$ across $d \in \{4,6,8,10,12\}$ (log scale). (b) Real positive zeros of the fused Borcea--Br\"{a}nd\'{e}n symbol ${}_2 F_2(-4, 3+\theta; 3, 3; y)$ as a function of $\theta = 2/\beta$: all $m=4$ zeros remain strictly real and positive throughout the physical half-line $\theta \ge 0$, whereas complex conjugate pairs emerge immediately in the unphysical regime $\theta < 0$.}
+  \label{fig:fig3}
+\end{figure}
+
+% =============================================================================
+\section{Constructive Verification Architecture}
+\label{sec:verification}
+% =============================================================================
+
+All machine-checked artifacts are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/clausen-kaneko-jack-dyson-commutators}.
+
+\begin{enumerate}
+  \item \textbf{Zero-choice Lean 4.36.0 formalization (\texttt{lean/ClausenKanekoDyson.lean}):} Compiles with \texttt{lean -DwarningAsError=true} ($0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{Classical.choice}, audited via \texttt{\#print axioms} across all $30$ theorems). Covers the core five-line Clausen--Kaneko--Jack factorization (Theorems~1--6), all-$\beta$ multiplier cancellation and Euler--Rolle bounds (Theorems~7--10), concrete $w$-polynomial and $\Sym(p_{P_r})$ witnesses (Theorems~11--13), exact Legendre crystals for $m=4,5,6,8$ (Theorems~14--18), strict Tur\'{a}n log-concavity and Rolle exponent positivity (Theorems~19--24), quadruple interlacing witnesses at $d=4,6$ (Theorems~25--27), degree-$2$ ${}_2 F_2$ discriminant positivity for all $a>0, \theta\ge 0$ (Theorems~28--29), and $\alpha=1$ parameter matching (Theorem~30).
+  \item \textbf{AST-audited zero-float exact-$\Q$ engine (\texttt{python/verify\_zero\_float.py}):} Written in pure Python standard library (\texttt{int}, \texttt{fractions.Fraction}) and self-audited via \texttt{ast} (\texttt{C16}) to contain zero \texttt{float} literals, zero \texttt{float()} calls, zero \texttt{ast.Div} (\texttt{/}), zero \texttt{ast.Pow} (\texttt{**}), zero \texttt{limit\_denominator}, and zero numerical library imports. Emits $16$ SHA-256-hashed JSON certificates (\texttt{C01}--\texttt{C16}) summarized in Table~\ref{tab:certs}.
+  \item \textbf{Adversarial regression suite (\texttt{tests/test\_adversarial.py}):} Parametrized \texttt{pytest} suite cross-checking direct Vandermonde Beta integrals ($\beta \in \{2,4,6,8\}$), de Bruijn Pfaffians ($\beta \in \{1,4\}$), Andr\'{e}ief determinants ($\beta = 2$), Kaneko PDE residuals, the exact $m = 2s$ Gegenbauer double-root criterion (including the sharp asymmetric distinction $(5,2,3)$ vs $(6,2,3)$), Sturm real-rootedness and quadruple interlacing, and the unphysical $\theta < 0$ breakdown of ${}_2 F_2$.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the $16$ AST-audited zero-float exact-$\Q$ certificates (\texttt{C01}--\texttt{C16}).}
+\label{tab:certs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+ID & Certificate Name & Verification Scope & Exact Method \\
+\midrule
+\texttt{C01} & \texttt{clausen\_kaneko\_5line\_algebra} & $500$ integer tuples $(a,b,S,n)$ & Exact $\Z$ identity \\
+\texttt{C02} & \texttt{r2\_vandermonde\_vs\_4F3} & $r=2$, $m=4..8$, all $s$, $\beta \in \{2,4,6,8\}$ & Direct Beta integral vs ${}_4F_3$ \\
+\texttt{C03} & \texttt{r3\_vandermonde\_vs\_4F3} & $r=3$, $5$ $(m,s)$ pairs, $\beta \in \{2,4,6\}$ & Direct trivariate Beta vs ${}_4F_3$ \\
+\texttt{C04} & \texttt{kaneko\_bivariate\_pde\_and\_hyperbola} & $r=2$, $m\in\{5,6,7\}$, $\beta\in\{2,4,6\}$ & Exact $L_1(G)=L_2(G)=0$ + hyperbola \\
+\texttt{C05} & \texttt{symmetrized\_projection\_invariant} & $m=2..14$, all $1 \le r < m$, all $j$ & Finite free $\boxplus_m$ vs $(-1)^j \binom{r}{j}\binom{m-r}{j}/\binom{m}{j}$ \\
+\texttt{C06} & \texttt{universal\_all\_beta\_multiplier\_multi\_method} & $\beta \in \{1,2,4,6,8\}$ & de Bruijn Pfaffian + Andr\'{e}ief det + Beta \\
+\texttt{C07} & \texttt{euler\_rolle\_theta\_ladder} & $m=4..12$, all $(r,s)$, $6$ rational $\theta$ & Exact differential shift $\theta \mapsto \theta+1$ \\
+\texttt{C08} & \texttt{stieltjes\_jacobi\_crystallization\_resultant} & $m=4..10$, all $(r,s)$ & Companion resultant of $P_r^{(s-r,m-r-s)}$ \\
+\texttt{C09} & \texttt{symmetric\_double\_root\_collisions} & $m=2k$, $r=s=k$, $k\in\{2,3,4,5\}$ & Exact GCD squarefree factorization \\
+\texttt{C10} & \texttt{sturm\_Q\_real\_rooted\_0\_quarter} & $m=4..10$, all $(r,s)$, $\beta\in\{\tfrac{1}{2},1,2,4,10\}$ & Exact-$\Q$ Sturm chains on $(0,\tfrac{1}{4})$ \\
+\texttt{C11} & \texttt{dyson\_kernels\_sturm\_d2\_to\_20} & $d=2..20$, $\beta \in \{1,2,4,\infty\}$ ($76$ kernels) & Exact-$\Q$ Sturm chains on $(0,\infty)$ \\
+\texttt{C12} & \texttt{quadruple\_dyson\_interlacing} & $d\in\{4,6,8,10,12\}$ & Exact dyadic Sturm root separation \\
+\texttt{C13} & \texttt{borcea\_branden\_2F2\_sturm} & $m=2..8$, $a\in\{2..5\}$, $5$ $\theta$'s ($140$ symbols) & Exact-$\Q$ Sturm chains on $(0,\infty)$ \\
+\texttt{C14} & \texttt{alpha1\_schur\_wronskian\_clausen} & $7$ $(m,r,s)$ tuples $\times$ $4$ rational $w$ & $2\times 2$ Wronskian vs ${}_4F_3$ \\
+\texttt{C15} & \texttt{chebyshev\_seed\_and\_turan\_factors} & $d=2..20$ & Sturm on $f_0$ + strict Tur\'{a}n on A, B \\
+\texttt{C16} & \texttt{ast\_zero\_float\_self\_audit} & Full source AST of \texttt{verify\_zero\_float.py} & $0$ float / Div / Pow / numerical imports \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% =============================================================================
+\section{Open Problems}
+\label{sec:open-problems}
+% =============================================================================
+
+We highlight three sharp open problems directly motivated by Theorems~\ref{thm:clausen-kaneko}--\ref{thm:dyson-kernels}.
+
+\begin{openproblem}[Continuous-$\theta$ Laguerre--P\'{o}lya Membership of ${}_1 F_2$]
+\label{op:1F2-LP}
+Prove unconditionally that for every real $a > 0$ and every real $\theta \ge 0$, the entire function $\Phi_{a,\theta}(z) = {}_1 F_2(a+\theta; a, a; z)$ belongs to $\LP^+$ (and equivalently that ${}_2 F_2(-m, a+\theta; a, a; y)$ has $m$ strictly simple positive roots for all $m \ge 1$, $a > 0$, $\theta \ge 0$). By Theorem~\ref{thm:dyson-kernels}(2), an affirmative answer immediately proves strict real-rootedness of the symplectic kernel $z_d^{\mathrm{Sp}}(x)$ (and all continuous-$\beta$ Dyson kernels $z_d^{(\beta)}(x)$ for $\beta > 0$) in \emph{every} dimension $d \ge 2$.
+\end{openproblem}
+
+\begin{openproblem}[Higher-Variable Kaneko--Jack Hyperbola Reductions]
+\label{op:higher-kaneko}
+Does the $k$-variable Kaneko--Jack function ${}_2 F_1^{(\alpha)}(a,b;c;z_1,\dots,z_k)$ ($k \ge 3$) admit an analogous closed-form univariate hypergeometric collapse along the cyclic hypersurface $\prod_{j=1}^k (1 - z_j) = 1$ (or on root-of-unity specializations $z_j = 1 - \omega^j w$), yielding closed-form expected characteristic polynomials for higher-order nested commutators or $k$-fold cyclic products of random projections?
+\end{openproblem}
+
+\begin{openproblem}[Non-Projection All-$\beta$ Commutators and General-Spectrum Real-Rootedness]
+\label{op:general-spectra}
+For general real-rooted spectra $A, B$ beyond rank-$r, s$ projections, construct a canonical continuous-$\beta$ commutator convolution $p_A \boxminus_d^{(\beta)} p_B$ interpolating the $O(d)$, $U(d)$, and $\mathrm{Sp}(m)$ expected commutator polynomials while obeying the universal $\theta \mapsto \theta+1$ Euler--Rolle ladder~\eqref{eq:euler-rolle-ladder}, and determine whether $p_A \boxminus_d^{U(d)} p_B$ is unconditionally real-rooted for all $d \ge 6$ and all real-rooted $p_A, p_B$.
+\end{openproblem}
+
+\section*{Acknowledgments}
+The author thanks the open-source Lean~4 and Python communities for the formal and exact-arithmetic tooling enabling zero-float verification.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

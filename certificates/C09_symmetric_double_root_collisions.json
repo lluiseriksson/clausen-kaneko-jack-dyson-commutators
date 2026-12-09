@@ -1,0 +1,49 @@
+{
+  "id": "C09",
+  "name": "symmetric_double_root_collisions",
+  "status": "PASS",
+  "witnesses": [
+    {
+      "double_factor_asc": [
+        "-1/6",
+        "1"
+      ],
+      "double_factor_deg": 1,
+      "has_quarter_root": false,
+      "k": 2,
+      "m": 4
+    },
+    {
+      "double_factor_asc": [
+        "-1/10",
+        "1"
+      ],
+      "double_factor_deg": 1,
+      "has_quarter_root": true,
+      "k": 3,
+      "m": 6
+    },
+    {
+      "double_factor_asc": [
+        "1/70",
+        "-2/7",
+        "1"
+      ],
+      "double_factor_deg": 2,
+      "has_quarter_root": false,
+      "k": 4,
+      "m": 8
+    },
+    {
+      "double_factor_asc": [
+        "1/126",
+        "-2/9",
+        "1"
+      ],
+      "double_factor_deg": 2,
+      "has_quarter_root": true,
+      "k": 5,
+      "m": 10
+    }
+  ]
+}

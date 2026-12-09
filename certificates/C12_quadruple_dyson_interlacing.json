@@ -1,0 +1,44 @@
+{
+  "details": [
+    {
+      "O_prec_U": true,
+      "Sp_prec_inf": true,
+      "U_prec_Sp": true,
+      "d": 4
+    },
+    {
+      "O_prec_U": true,
+      "Sp_prec_inf": true,
+      "U_prec_Sp": true,
+      "d": 6
+    },
+    {
+      "O_prec_U": true,
+      "Sp_prec_inf": true,
+      "U_prec_Sp": true,
+      "d": 8
+    },
+    {
+      "O_prec_U": true,
+      "Sp_prec_inf": true,
+      "U_prec_Sp": true,
+      "d": 10
+    },
+    {
+      "O_prec_U": true,
+      "Sp_prec_inf": true,
+      "U_prec_Sp": true,
+      "d": 12
+    }
+  ],
+  "dimensions_certified": [
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "id": "C12",
+  "name": "quadruple_dyson_interlacing",
+  "status": "PASS"
+}

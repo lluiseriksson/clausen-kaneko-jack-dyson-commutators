@@ -1,0 +1,10 @@
+{
+  "d_range": [
+    2,
+    20
+  ],
+  "id": "C11",
+  "kernels_certified": 76,
+  "name": "dyson_kernels_sturm_d2_to_20",
+  "status": "PASS"
+}

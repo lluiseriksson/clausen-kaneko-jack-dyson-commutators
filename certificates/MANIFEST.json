@@ -1,0 +1,103 @@
+{
+  "all_pass": true,
+  "certificates": [
+    {
+      "file": "C01_clausen_kaneko_5line_algebra.json",
+      "id": "C01",
+      "sha256": "8b088c73147e25f702ecba45135fe0b1bb29e24d8941e91bab90d5e1a194142d",
+      "status": "PASS"
+    },
+    {
+      "file": "C02_r2_vandermonde_vs_4F3.json",
+      "id": "C02",
+      "sha256": "fef7ceba56db39c559b3c3e22f44349bb05a7ec042ce74a8e9c92da58c89517e",
+      "status": "PASS"
+    },
+    {
+      "file": "C03_r3_vandermonde_vs_4F3.json",
+      "id": "C03",
+      "sha256": "cfc3d057f236b3f170ebd96b1696eca525b38517940156e3bbdf0b6f2b0b8bb0",
+      "status": "PASS"
+    },
+    {
+      "file": "C04_kaneko_bivariate_pde_and_hyperbola.json",
+      "id": "C04",
+      "sha256": "ae8d04e60de2abb9490d78990376048ec567cc5d7f77a4b776f325132cd65bea",
+      "status": "PASS"
+    },
+    {
+      "file": "C05_symmetrized_projection_invariant.json",
+      "id": "C05",
+      "sha256": "432b9d3d02718b60249db7e3521b3efd24599b07ccf3d8dcac7bf3fd1ff410d3",
+      "status": "PASS"
+    },
+    {
+      "file": "C06_universal_all_beta_multiplier_multi_method.json",
+      "id": "C06",
+      "sha256": "05ad0d368dd76b3a134c5b2feaea96c3d72f4a9163e221e384025cd4a203a759",
+      "status": "PASS"
+    },
+    {
+      "file": "C07_euler_rolle_theta_ladder.json",
+      "id": "C07",
+      "sha256": "b01bf06ab97a634b5e9296e6ef6124a3c3b56983bc3027ba3160100c4f23ee6e",
+      "status": "PASS"
+    },
+    {
+      "file": "C08_stieltjes_jacobi_crystallization_resultant.json",
+      "id": "C08",
+      "sha256": "bd400f0727ba502137e7ae9de10243f7ff91f855365a6ca055bfd4d56dc46660",
+      "status": "PASS"
+    },
+    {
+      "file": "C09_symmetric_double_root_collisions.json",
+      "id": "C09",
+      "sha256": "fb3e236c5c3ce6f7ba30dcd82de555bd403bed84079ea76ae9e14a2ffc5f65cd",
+      "status": "PASS"
+    },
+    {
+      "file": "C10_sturm_Q_real_rooted_0_quarter.json",
+      "id": "C10",
+      "sha256": "8d1283894e1ce82578d6d46c463b9a2cb1be8df8d19a24bc0a173fcb500d761d",
+      "status": "PASS"
+    },
+    {
+      "file": "C11_dyson_kernels_sturm_d2_to_20.json",
+      "id": "C11",
+      "sha256": "6d72b911f266d6f66633dfc8acdc10d57930df2c9e45b9e89c122a80cb6c8d41",
+      "status": "PASS"
+    },
+    {
+      "file": "C12_quadruple_dyson_interlacing.json",
+      "id": "C12",
+      "sha256": "8c40e2380b9c1b9636df6d69dc7c4ddb294af3d1449bf0f780df4be07c15a9cd",
+      "status": "PASS"
+    },
+    {
+      "file": "C13_borcea_branden_2F2_sturm.json",
+      "id": "C13",
+      "sha256": "f96a962c6331458cb76ff328f7d826d30c03b05c35b0556ca598be51ea0569c7",
+      "status": "PASS"
+    },
+    {
+      "file": "C14_alpha1_schur_wronskian_clausen.json",
+      "id": "C14",
+      "sha256": "1822f9568b438efd522c747c1413634ca31ec78a13b57d37a45fc9b2a2a1c1f2",
+      "status": "PASS"
+    },
+    {
+      "file": "C15_chebyshev_seed_and_turan_factors.json",
+      "id": "C15",
+      "sha256": "1d68f6f94c15457736b1efad009f5f9689b1ae526aa641821f3f44660a100794",
+      "status": "PASS"
+    },
+    {
+      "file": "C16_ast_zero_float_self_audit.json",
+      "id": "C16",
+      "sha256": "04b3527deef9ea4dd7d496dec6faea5598734eb125d09937aac8ba072cb6e41d",
+      "status": "PASS"
+    }
+  ],
+  "schema": "exact-q-certificates-v1",
+  "total_certificates": 16
+}

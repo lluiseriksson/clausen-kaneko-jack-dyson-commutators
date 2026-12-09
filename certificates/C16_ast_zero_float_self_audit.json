@@ -1,0 +1,7 @@
+{
+  "file_audited": "verify_zero_float.py",
+  "id": "C16",
+  "name": "ast_zero_float_self_audit",
+  "status": "PASS",
+  "violations": 0
+}

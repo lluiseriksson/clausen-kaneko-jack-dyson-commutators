@@ -1,0 +1,7 @@
+{
+  "id": "C15",
+  "name": "chebyshev_seed_and_turan_factors",
+  "seeds_verified": 19,
+  "status": "PASS",
+  "turan_inequalities_verified": 162
+}

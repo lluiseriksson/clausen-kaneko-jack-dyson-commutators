@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code, Lean 4 formalization, or exact-Q certificates, please cite this work."
+title: "The Four-Parameter Clausen-Kaneko-Jack Quadratic Transformation, Universal All-Beta Jacobi-Selberg Commutator Factorization, Stieltjes-Jacobi Crystallization, and All-Dimension Polya-Schur Real-Rootedness of Dyson Kernels"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+date-released: "2026-12-09"
+version: "1.0.0"
+license: "MIT"
+repository-code: "https://github.com/lluiseriksson/clausen-kaneko-jack-dyson-commutators"
+keywords:
+  - "Jack polynomials"
+  - "Kaneko hypergeometric functions"
+  - "Clausen quadratic transformation"
+  - "Selberg integral"
+  - "Dyson beta ensembles"
+  - "Stieltjes crystallization"
+  - "Polya-Schur theory"
+  - "finite free probability"
+  - "Lean 4"
